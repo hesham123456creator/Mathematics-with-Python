@@ -1,4 +1,5 @@
 import mpmath as mp
+mp.mp.dps = 50
 import matplotlib.pyplot as plt
 import os
 
@@ -308,3 +309,208 @@ if passed_tests == total_tests:
     print("\nALL TESTS PASSED!")
 else:
     print("\nSOME TESTS FAILED!")
+
+# --------------------------------------------------
+# Asymptotic behavior of the new upper-bound error
+# --------------------------------------------------
+
+print("\nASYMPTOTIC VERIFICATION")
+print("=" * 75)
+
+mp.mp.dps = 300
+
+z = mp.mpf("0.7")
+N = 10
+
+m_values = [100, 200, 300, 500, 700, 1000]
+
+print(f"Fixed parameters: N = {N}, z = {z}")
+print("\n")
+print(f"{'m':>6} {'p':>6} {'Q_m(z)':>25} {'|Q_m-1|':>20}")
+
+for m in m_values:
+
+    p = m - N - 1
+
+    R = actual_remainder(N, z)
+    U_new = sharper_upper_bound(N, z, p)
+
+    E = U_new - R
+
+    Q = (
+        m**3 * (1 - z)**3 * E
+        / (2 * z**(m + 2))
+    )
+
+    print(
+        f"{m:6d} {p:6d} "
+        f"{mp.nstr(Q, 16):>25} "
+        f"{mp.nstr(abs(Q - 1), 10):>20}"
+    )
+
+print("\nAsymptotic verification completed!")
+
+# --------------------------------------------------
+# Second-order asymptotic verification
+# --------------------------------------------------
+
+print("\nSECOND-ORDER ASYMPTOTIC VERIFICATION")
+print("=" * 75)
+
+z = mp.mpf("0.7")
+
+A_exact = (7 - 2 * z) / (1 - z)
+
+print(f"Fixed z = {z}")
+print(f"Theoretical A(z) = {mp.nstr(A_exact, 16)}")
+print()
+
+print(f"{'m':>8} {'m(1-Q_m)':>22} {'Absolute error':>22}")
+
+for m in [100, 200, 300, 500, 700, 1000]:
+
+    p = m - N - 1
+
+    R = actual_remainder(N, z)
+    U_new = sharper_upper_bound(N, z, p)
+
+    E = U_new - R
+
+    Q = (
+        m**3 * (1 - z)**3 * E
+        / (2 * z**(m + 2))
+    )
+
+    A_m = m * (1 - Q)
+
+    error = abs(A_m - A_exact)
+
+    print(
+        f"{m:8d} "
+        f"{mp.nstr(A_m, 14):>22} "
+        f"{mp.nstr(error, 12):>22}"
+    )
+
+print("\nSecond-order verification completed!")
+
+# --------------------------------------------------
+# Third-order asymptotic verification
+# --------------------------------------------------
+
+print("\nTHIRD-ORDER ASYMPTOTIC VERIFICATION")
+print("=" * 75)
+
+z = mp.mpf("0.7")
+
+A_exact = (7 - 2 * z) / (1 - z)
+
+B_exact = (
+    3 * z**2 - 12 * z + 35
+) / (1 - z)**2
+
+C_exact = (
+    4 * z**3 - 23 * z**2 + 20 * z - 155
+) / (1 - z)**3
+
+D_exact = (
+    5 * z**4 - 32 * z**3
+    + 154 * z**2 + 266 * z + 651
+) / (1 - z)**4
+
+print(f"D(z) = {mp.nstr(D_exact, 14)}")
+print(f"C(z) = {mp.nstr(C_exact, 14)}")
+print(f"Fixed z = {z}")
+print(f"Theoretical A(z) = {mp.nstr(A_exact, 16)}")
+print(f"Theoretical B(z) = {mp.nstr(B_exact, 16)}")
+print()
+
+print(
+    f"{'m':>8} {'B_m(z)':>22} "
+    f"{'Absolute error':>22}"
+)
+
+for m in [100, 200, 300, 500, 700, 1000]:
+
+    p = m - N - 1
+
+    R = actual_remainder(N, z)
+    U_new = sharper_upper_bound(N, z, p)
+
+    E = U_new - R
+
+    Q = (
+        m**3 * (1 - z)**3 * E
+        / (2 * z**(m + 2))
+    )
+
+    B_m = m**2 * (
+        Q - 1 + A_exact / m
+    )
+
+    error = abs(B_m - B_exact)
+
+    print(
+        f"{m:8d} "
+        f"{mp.nstr(B_m, 14):>22} "
+        f"{mp.nstr(error, 12):>22}"
+    )
+
+print("\nThird-order verification completed!")
+
+
+# --------------------------------------------------
+# Third-order residual diagnostic
+# --------------------------------------------------
+
+print("\nTHIRD-ORDER RESIDUAL DIAGNOSTIC")
+print("=" * 75)
+
+z = mp.mpf("0.7")
+
+A_exact = (7 - 2 * z) / (1 - z)
+
+B_exact = (
+    3 * z**2 - 12 * z + 35
+) / (1 - z)**2
+
+C_exact = (
+    4 * z**3 - 23 * z**2 + 20 * z - 155
+) / (1 - z)**3
+
+print(f"C(z) = {mp.nstr(C_exact, 14)}")
+print(f"Fixed z = {z}")
+print(f"A(z) = {mp.nstr(A_exact, 14)}")
+print(f"B(z) = {mp.nstr(B_exact, 14)}")
+print()
+
+print(f"{'m':>8} {'m^2*(T-C)-mD':>25}")
+
+for m in [1000, 1500, 2000, 3000, 5000]:
+
+    series_sum = mp.fsum([
+        (
+            mp.mpf(2) / ((m + 1) * (m + j + 2))
+            * mp.fsum([
+                mp.mpf(k - 1) / (m + k)
+                for k in range(1, j + 1)
+            ])
+        ) * z**j
+        for j in range(501)
+    ])
+
+    Q = (
+        m**3 * (1 - z)**3
+        / (2 * z**2)
+        * series_sum
+    )
+
+    T = m**3 * (
+        Q - 1 + A_exact / m - B_exact / m**2
+    )
+
+    print(
+    f"{m:8d} "
+    f"{mp.nstr(m * (m * (T - C_exact) - D_exact), 16):>25}"
+    )
+
+print("\nThird-order residual diagnostic completed!")
