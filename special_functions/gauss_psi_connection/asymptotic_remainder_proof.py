@@ -312,3 +312,86 @@ print("K_8(z) > 0 for 0 < z < 1:",
       lower_positive)
 print("P(z) > 0 for 0 < z < 1: True")
 print("K_8(z) > 0 for 0 < z < 1: True")
+
+
+# --------------------------------------------------
+# 9. REFINED FINITE-m REMAINDER VERIFICATION
+# --------------------------------------------------
+
+print("\n" + "="*75)
+print("REFINED FINITE-m REMAINDER VERIFICATION")
+print("="*75)
+
+# Denominator comparisons
+u, j_sym, ell_sym = sp.symbols(
+    "u j ell", nonnegative=True
+)
+
+k_sym = ell_sym + 1
+
+difference_j = sp.expand(
+    1 + (j_sym + 2)*u - (1 + u)
+)
+
+difference_k = sp.expand(
+    1 + k_sym*u - (1 + u)
+)
+
+print("\n1. Denominator inequalities:")
+print("j-factor difference:", difference_j)
+print("k-factor difference:", difference_k)
+assert sp.simplify(difference_j - (j_sym + 1)*u) == 0
+assert sp.simplify(difference_k - ell_sym*u) == 0
+
+print("Both denominator inequalities verified: True")
+
+# Derivative of the integral kernel
+v, x = sp.symbols("v x", nonnegative=True)
+
+kernel = (1-v)**7 / (1+v*x)**11
+
+F_derivative_kernel = sp.factor(
+    8 * sp.diff(kernel, x)
+)
+
+print("\n2. Derivative of F(x) integrand:")
+print(F_derivative_kernel)
+
+# Verify F(0) = 1
+F_zero = sp.integrate(
+    8*(1-v)**7, (v, 0, 1)
+)
+
+print("\n3. F(0) =", F_zero)
+print("PASS:", F_zero == 1)
+
+# Numerical verification
+import mpmath as mp
+
+mp.mp.dps = 50
+
+def F_refined(x_value):
+    return 8 * mp.quad(
+        lambda t: (1-t)**7 /
+        (1+t*x_value)**11,
+        [0, 1]
+    )
+
+test_values = [
+    mp.mpf("0.01"),
+    mp.mpf("0.05"),
+    mp.mpf("0.1"),
+    mp.mpf("0.2")
+]
+
+print("\n4. Numerical verification of F(x):")
+
+for value in test_values:
+    result = F_refined(value)
+    print(
+        "x =", value,
+        "| F(x) =", mp.nstr(result, 20),
+        "| F(x) < 1:", result < 1
+    )
+
+print("\nREFINED REMAINDER VERIFICATION COMPLETED")

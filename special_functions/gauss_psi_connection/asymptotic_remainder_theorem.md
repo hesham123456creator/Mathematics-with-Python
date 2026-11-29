@@ -447,3 +447,160 @@ K_8(0.7)\approx
 The symbolic verification independently reconstructs S_j, verifies the rational expression for K_8(z), and establishes its positivity on the full interval 0 < z < 1.
 
 These results provide an explicit eighth-order remainder estimate with an improved constant.
+
+
+## 9. Refined finite-\(m\) remainder bound
+
+The eighth derivative admits a stronger estimate.
+
+Since \(j+2\geq 1\) and \(k\geq 1\), for every \(u\geq0\),
+
+\[
+\begin{aligned}
+&(1+u)^{r+1}
+(1+(j+2)u)^{s+1}
+(1+ku)^{t+1}\\
+&\qquad\geq (1+u)^{r+s+t+3}
+=(1+u)^{11}.
+\end{aligned}
+\]
+
+Consequently,
+
+\[
+0\leq H_j^{(8)}(u)
+\leq \frac{8!S_j}{(1+u)^{11}}.
+\]
+
+Using the integral form of Taylor's remainder,
+
+\[
+ R_{j,8}(x)
+=
+\frac{1}{7!}
+\int_0^x (x-u)^7H_j^{(8)}(u)\,du,
+\]
+
+we obtain
+
+\[
+\begin{aligned}
+0\leq R_{j,8}(x)
+&\leq
+8S_j\int_0^x
+\frac{(x-u)^7}{(1+u)^{11}}\,du\\
+&=
+x^8S_j F(x),
+\end{aligned}
+\]
+
+where
+
+\[
+\boxed{
+F(x)=8\int_0^1
+\frac{(1-t)^7}{(1+tx)^{11}}\,dt.
+}
+\]
+
+For \(x>0\),
+
+\[
+0<F(x)<1,
+\qquad F(0)=1.
+\]
+
+Summing the refined Taylor remainder estimates over \(j\), with the same convergence justification as in Section 6, gives the following result.
+
+**Refined remainder theorem.** For every positive integer \(m\) and every \(0<z<1\),
+
+\[
+\boxed{
+\left|
+Q_m(z)-\sum_{n=0}^{7}\frac{q_n(z)}{m^n}
+\right|
+\leq
+\frac{K_8(z)}{m^8}F(1/m).
+}
+\]
+
+In particular, since \(F(1/m)<1\), this bound is strictly sharper than the estimate in Section 8.
+
+Moreover,
+
+\[
+\lim_{m\to\infty}F(1/m)=1,
+\]
+
+so the refined estimate preserves the asymptotically optimal leading constant \(K_8(z)\).
+
+This refinement provides a sharper finite-\(m\) remainder estimate without changing the eighth-order asymptotic constant.
+
+
+## 10. Asymptotic optimality of the eighth-order constant
+
+We now prove that the constant \(K_8(z)\) in the eighth-order remainder estimate is asymptotically optimal.
+
+For each fixed \(j\), Taylor's theorem gives
+
+\[
+\lim_{x\to 0^+}\frac{R_{j,8}(x)}{x^8}
+=\frac{H_j^{(8)}(0)}{8!}
+=S_j.
+\]
+
+Moreover, the original remainder estimate established in Section 8 yields
+
+\[
+0\leq \frac{R_{j,8}(x)}{x^8}\leq S_j,
+\qquad x>0.
+\]
+
+Fix \(z\in(0,1)\). Since \(S_j\) is a polynomial in \(j\), the series
+
+\[
+\sum_{j=0}^{\infty}S_jz^j
+\]
+
+converges.
+
+Consequently, the dominated convergence theorem for series applies, with the summable majorant \(S_jz^j\). Taking \(x=1/m\), we obtain
+
+\[
+\begin{aligned}
+\lim_{m\to\infty}m^8\mathcal R_8(m,z)
+&=
+\frac{(1-z)^3}{z^2}
+\lim_{m\to\infty}
+\sum_{j=0}^{\infty}
+z^j\frac{R_{j,8}(1/m)}{(1/m)^8}\\
+&=
+\frac{(1-z)^3}{z^2}
+\sum_{j=0}^{\infty}S_jz^j\\
+&=K_8(z).
+\end{aligned}
+\]
+
+Since every \(R_{j,8}(x)\) is nonnegative, we also have
+\(\mathcal R_8(m,z)\geq0\). Therefore,
+
+\[
+\boxed{
+\lim_{m\to\infty}
+m^8\left|\mathcal R_8(m,z)\right|
+=K_8(z).
+}
+\]
+
+This establishes the asymptotic optimality of \(K_8(z)\). In particular, for any fixed \(z\in(0,1)\), no constant \(C(z)<K_8(z)\) can satisfy
+
+\[
+\left|\mathcal R_8(m,z)\right|
+\leq \frac{C(z)}{m^8}
+\]
+
+for all positive integers \(m\).
+
+Finally, because \(F(1/m)\to1\) as \(m\to\infty\), the refined estimate in Section 9 has the same asymptotically optimal leading constant.
+
+Thus, \(K_8(z)\) is not merely a valid upper-bound constant: it is the exact leading constant in the asymptotic behavior of the eighth-order remainder.
