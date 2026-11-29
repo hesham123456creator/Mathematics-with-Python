@@ -245,9 +245,9 @@ q_7(z)=
 {(1-z)^7}.
 \]
 
-## 5. Explicit Taylor remainder estimate
+## 5. Improved explicit Taylor remainder estimate
 
-For fixed \(j,k\), define
+For fixed j and k, define
 
 \[
 f_{j,k}(x)=
@@ -258,124 +258,165 @@ f_{j,k}(x)=
 Leibniz's rule gives
 
 \[
-\begin{aligned}
 f_{j,k}^{(8)}(x)
-=8!\sum_{r+s+t=8}
+=
+8!\sum_{r+s+t=8}
 \frac{(j+2)^s k^t}
 {(1+x)^{r+1}
 (1+(j+2)x)^{s+1}
 (1+kx)^{t+1}}.
-\end{aligned}
 \]
 
-For \(x\geq0\), all denominators are at least one.
-Moreover, \(k\leq j\leq j+2\).
+For x >= 0, all denominators are at least one.
 
-There are
-
-\[
-\binom{10}{2}=45
-\]
-
-nonnegative integer triples \((r,s,t)\) satisfying
-\(r+s+t=8\).
-
-It follows that
+Consequently,
 
 \[
-|f_{j,k}^{(8)}(x)|
-\leq 45\cdot 8!(j+2)^8.
+0\leq f_{j,k}^{(8)}(x)
+\leq
+8!\sum_{r+s+t=8}(j+2)^s k^t.
 \]
 
 Since
 
 \[
-H_j(x)=
-\sum_{k=1}^{j}(k-1)f_{j,k}(x),
+H_j(x)=\sum_{k=1}^{j}(k-1)f_{j,k}(x),
 \]
 
 we obtain
 
 \[
-|H_j^{(8)}(x)|
-\leq
-45\cdot8!(j+2)^8
-\sum_{k=1}^{j}(k-1).
+0\leq H_j^{(8)}(x)\leq 8!S_j,
 \]
 
-Thus,
+where
 
 \[
-|H_j^{(8)}(x)|
-\leq
-\frac{45}{2}8!
-j(j-1)(j+2)^8.
+S_j=
+\sum_{k=1}^{j}(k-1)
+\sum_{r+s+t=8}(j+2)^s k^t.
 \]
 
-Taylor's theorem therefore yields
+Symbolic summation yields
+
+\[
+\begin{aligned}
+S_j=\frac{j(j-1)}{2520}\big(&4861j^8+65541j^7\\
+&+407961j^6+1515441j^5\\
+&+3640452j^4+5752128j^3\\
+&+5815958j^2+3438558j+913776\big).
+\end{aligned}
+\]
+
+Taylor's theorem therefore gives
 
 \[
 \boxed{
-|\mathcal R_j(x)|
-\leq
-\frac{45}{2}x^8j(j-1)(j+2)^8.
+\left|
+H_j(x)-\sum_{n=0}^{7}h_n(j)x^n
+\right|
+\leq x^8S_j.
 }
 \]
 
-## 6. Summation of the remainder
+## 6. Improved explicit remainder constant
 
-For \(0<z<1\), the series
-
+For each fixed \(0<z<1\), the quantity \(S_j\) is a polynomial
+in \(j\) of degree 10. Consequently, the series
 \[
-\sum_{j=0}^{\infty}
-j(j-1)(j+2)^8z^j
+\sum_{j=0}^{\infty}S_jz^j
 \]
-
-converges.
-
-Consequently, summing the Taylor remainder estimates gives
-
+converges. Thus, the series of absolute Taylor remainder
+bounds is convergent, which justifies summing the estimates
+term by term. We obtain
 \[
 \left|
 Q_m(z)-\sum_{n=0}^{7}\frac{q_n(z)}{m^n}
 \right|
 \leq
-\frac{45(1-z)^3}{2z^2m^8}
-\sum_{j=0}^{\infty}
-j(j-1)(j+2)^8z^j.
+\frac{(1-z)^3}{z^2m^8}
+\sum_{j=0}^{\infty}S_jz^j.
 \]
 
-Using the geometric moments, this becomes
+Using the geometric moments
+
+\[
+\sum_{j=0}^{\infty}j^r z^j
+=
+\left(z\frac{d}{dz}\right)^r
+\frac{1}{1-z},
+\]
+
+we obtain
 
 \[
 \boxed{
 \left|
 Q_m(z)-\sum_{n=0}^{7}\frac{q_n(z)}{m^n}
 \right|
-\leq
-\frac{K(z)}{m^8},
+\leq\frac{K_8(z)}{m^8},
 }
 \]
 
 where
 
 \[
-K(z)=\frac{45P(z)}{(1-z)^8},
+\boxed{
+K_8(z)=
+\frac{
+\begin{aligned}
+&9z^8-96z^7+1496z^6\\
+&+50622z^5+582648z^4\\
+&+2096204z^3+2786124z^2\\
+&+1308582z+174251
+\end{aligned}
+}{(1-z)^8}.
+}
 \]
 
-and
+## 7. Positivity of the improved constant
+
+Let P(z) denote the numerator of K_8(z).
+
+Write
 
 \[
 \begin{aligned}
-P(z)={}&z^8-11z^7+61z^6+2329z^5\\
-&+70915z^4+433039z^3\\
-&+791551z^2+450979z+65536.
+P(z)={}&P_0(z)+96z^6(1-z),
 \end{aligned}
 \]
 
-## 7. Main theorem
+where
 
-**Theorem.** For every fixed \(z\in(0,1)\) and every positive integer \(m\), the normalized error associated with the sharper Gauss-Psi remainder upper bound satisfies
+\[
+\begin{aligned}
+P_0(z)={}&9z^8+1400z^6+50622z^5\\
+&+582648z^4+2096204z^3\\
+&+2786124z^2+1308582z+174251.
+\end{aligned}
+\]
+
+For 0 < z < 1, every term of P_0(z) is positive and
+
+\[
+96z^6(1-z)>0.
+\]
+
+Therefore,
+
+\[
+P(z)>0.
+\]
+
+Since (1-z)^8 > 0, we conclude that
+
+\[
+\boxed{K_8(z)>0,\qquad 0<z<1.}
+\]
+
+## 8. Main theorem and numerical verification
+
+**Theorem.** For every positive integer m and every fixed z in (0,1), the normalized error associated with the sharper Gauss-Psi remainder upper bound satisfies
 
 \[
 \boxed{
@@ -385,37 +426,24 @@ Q_m(z)=
 }
 \]
 
-with
+where
 
 \[
 \boxed{
 |\mathcal R_8(m,z)|
-\leq
-\frac{45P(z)}{(1-z)^8m^8}.
+\leq\frac{K_8(z)}{m^8}.
 }
 \]
 
-In particular,
+Here q_0,...,q_7 are the explicit coefficients given in Section 4.
+
+At z = 0.7,
 
 \[
-Q_m(z)=
-1-\frac{7-2z}{(1-z)m}
-+\frac{3z^2-12z+35}{(1-z)^2m^2}
-+\cdots+O_z(m^{-8}).
+K_8(0.7)\approx
+50648187350.4540466392.
 \]
 
-This completes the explicit asymptotic remainder estimate.
+The symbolic verification independently reconstructs S_j, verifies the rational expression for K_8(z), and establishes its positivity on the full interval 0 < z < 1.
 
-## 8. Numerical verification
-
-At \(z=0.7\), the computed remainder constant is
-
-\[
-K(0.7)\approx 641315584272.778.
-\]
-
-The numerical tests at \(m=20,50,100,200\) satisfy the
-derived upper bound.
-
-These numerical experiments provide additional confirmation
-of the analytical estimate.
+These results provide an explicit eighth-order remainder estimate with an improved constant.
