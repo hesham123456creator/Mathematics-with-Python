@@ -12,6 +12,9 @@ D(z)=\sum_{n=1}^{\infty}
 
 where \(H_n\) denotes the nth harmonic number.
 
+Throughout, let \(N\) be a nonnegative integer and \(p\) a positive
+integer. Thus \(m=N+p+1\geq 2\).
+
 The remainder after the first \(N\) terms is
 
 \[
@@ -19,7 +22,7 @@ R_N(z)=\sum_{n=N+1}^{\infty}
 \frac{2H_n}{n+2}z^n.
 \]
 
-For an integer \(p\geq 1\), put
+Put
 
 \[
 m=N+p+1.
@@ -65,7 +68,7 @@ We study the normalized error
 \[
 Q_m(z)=
 \frac{m^3(1-z)^3}{2z^{m+2}}
-\left(U_{\mathrm{new}}-R_N(z)\right).
+\left(U_{\mathrm{new}}(N,z,p)-R_N(z)\right).
 \]
 
 ## 2. Exact series representation
@@ -92,7 +95,7 @@ R_N(z)=L_p(N,z)+T_m(z).
 Consequently, direct subtraction gives
 \[
 \boxed{
-U_{\mathrm{new}}-R_N(z)
+U_{\mathrm{new}}(N,z,p)-R_N(z)
 =
 2z^m
 \sum_{j=0}^{\infty}
@@ -269,7 +272,7 @@ f_{j,k}^{(8)}(x)
 (1+kx)^{t+1}}.
 \]
 
-For x >= 0, all denominators are at least one.
+For \(x\geq 0\), all denominators are at least one.
 
 Consequently,
 
@@ -418,7 +421,7 @@ Since (1-z)^8 > 0, we conclude that
 
 ## 8. Main theorem and numerical verification
 
-**Theorem.** For every positive integer m and every fixed z in (0,1), the normalized error associated with the sharper Gauss-Psi remainder upper bound satisfies
+**Theorem.** For every integer \(m\geq 2\) and every fixed \(z\in(0,1)\), the normalized error associated with the sharper Gauss-Psi remainder upper bound satisfies
 
 \[
 \boxed{
@@ -437,7 +440,7 @@ where
 }
 \]
 
-Here q_0,...,q_7 are the explicit coefficients given in Section 4.
+Here \(q_0,\ldots,q_7\) are the explicit coefficients given in Section 4.
 
 At z = 0.7,
 
@@ -477,7 +480,7 @@ Consequently,
 Using the integral form of Taylor's remainder,
 
 \[
- R_{j,8}(x)
+ \rho_{j,8}(x)
 =
 \frac{1}{7!}
 \int_0^x (x-u)^7H_j^{(8)}(u)\,du,
@@ -487,7 +490,7 @@ we obtain
 
 \[
 \begin{aligned}
-0\leq R_{j,8}(x)
+0\leq \rho_{j,8}(x)
 &\leq
 8S_j\int_0^x
 \frac{(x-u)^7}{(1+u)^{11}}\,du\\
@@ -514,7 +517,7 @@ For \(x>0\),
 
 Summing the refined Taylor remainder estimates over \(j\), with the same convergence justification as in Section 6, gives the following result.
 
-**Refined remainder theorem.** For every positive integer \(m\) and every \(0<z<1\),
+**Refined remainder theorem.** For every integer \(m\geq2\) and every \(z\in(0,1)\),
 
 \[
 \boxed{
@@ -546,15 +549,15 @@ We now prove that the constant \(K_8(z)\) in the eighth-order remainder estimate
 For each fixed \(j\), Taylor's theorem gives
 
 \[
-\lim_{x\to 0^+}\frac{R_{j,8}(x)}{x^8}
+\lim_{x\to 0^+}\frac{\rho_{j,8}(x)}{x^8}
 =\frac{H_j^{(8)}(0)}{8!}
 =S_j.
 \]
 
-Moreover, the original remainder estimate established in Section 8 yields
+Moreover, the original remainder estimate established in Section 5 yields
 
 \[
-0\leq \frac{R_{j,8}(x)}{x^8}\leq S_j,
+0\leq \frac{\rho_{j,8}(x)}{x^8}\leq S_j,
 \qquad x>0.
 \]
 
@@ -575,7 +578,7 @@ Consequently, the dominated convergence theorem for series applies, with the sum
 \frac{(1-z)^3}{z^2}
 \lim_{m\to\infty}
 \sum_{j=0}^{\infty}
-z^j\frac{R_{j,8}(1/m)}{(1/m)^8}\\
+z^j\frac{\rho_{j,8}(1/m)}{(1/m)^8}\\
 &=
 \frac{(1-z)^3}{z^2}
 \sum_{j=0}^{\infty}S_jz^j\\
@@ -583,7 +586,7 @@ z^j\frac{R_{j,8}(1/m)}{(1/m)^8}\\
 \end{aligned}
 \]
 
-Since every \(R_{j,8}(x)\) is nonnegative, we also have
+Since every \(\rho_{j,8}(x)\) is nonnegative, we also have
 \(\mathcal R_8(m,z)\geq0\). Therefore,
 
 \[
@@ -601,7 +604,7 @@ This establishes the asymptotic optimality of \(K_8(z)\). In particular, for any
 \leq \frac{C(z)}{m^8}
 \]
 
-for all positive integers \(m\).
+for all integers \(m\geq2\).
 
 Finally, because \(F(1/m)\to1\) as \(m\to\infty\), the refined estimate in Section 9 has the same asymptotically optimal leading constant.
 
