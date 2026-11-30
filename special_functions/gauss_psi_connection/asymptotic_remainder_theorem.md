@@ -70,23 +70,26 @@ Q_m(z)=
 
 ## 2. Exact series representation
 
-Since
-
+Using
 \[
 H_{m+j}=H_m+
 \sum_{k=1}^{j}\frac{1}{m+k},
 \]
-
-and
-
+we define the tail beginning at \(n=m\) by
 \[
-R_m(z)=
+T_m(z):=
+\sum_{n=m}^{\infty}\frac{2H_n}{n+2}z^n
+=
 2z^m\sum_{j=0}^{\infty}
-\frac{H_{m+j}}{m+j+2}z^j,
+\frac{H_{m+j}}{m+j+2}z^j.
 \]
 
-direct subtraction gives
+Since \(m=N+p+1\), we have
+\[
+R_N(z)=L_p(N,z)+T_m(z).
+\]
 
+Consequently, direct subtraction gives
 \[
 \boxed{
 U_{\mathrm{new}}-R_N(z)
@@ -98,8 +101,7 @@ U_{\mathrm{new}}-R_N(z)
 }
 \]
 
-Consequently, with \(x=1/m\),
-
+Setting \(x=1/m\), we obtain
 \[
 Q_m(z)=
 \frac{(1-z)^3}{z^2}
