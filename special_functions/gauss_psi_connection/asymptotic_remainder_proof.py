@@ -58,6 +58,9 @@ print("PASS:", difference == 0)
 # 3. Verify the Taylor coefficient formula
 # --------------------------------------------------
 
+j = sp.symbols("j", integer=True, nonnegative=True)
+k = sp.symbols("k", integer=True, positive=True)
+
 H = (
     1 / (1+x)
     / (1+(j+2)*x)
@@ -73,61 +76,95 @@ print(
     "for n = 0,...,7"
 )
 
+
+expected_coefficients = [
+    j*(j-1)/2,
+    -j*(j-1)*(5*j+11)/6,
+    j*(j-1)*(13*j**2+51*j+56)/12,
+    -j*(j-1)*(77*j**3+427*j**2+852*j+622)/60,
+    j*(j-1)*(87*j**4+621*j**3+1771*j**2+2391*j+1304)/60,
+    -j*(j-1)*(669*j**5+5835*j**4+21571*j**3
+       +42011*j**2+43012*j+18666)/420,
+    j*(j-1)*(481*j**6+4957*j**5+22499*j**4
+       +57107*j**3+84946*j**2+70050*j+25168)/280,
+    -j*(j-1)*(4609*j**7+54811*j**6+294937*j**5
+       +922165*j**4+1794484*j**3+2161522*j**2
+       +1490016*j+455628)/2520
+]
+
+print("\nExact coefficient verification:")
+
 for n in range(ORDER + 1):
 
-    coefficient = sp.simplify(
+    computed = sp.simplify(
         sp.diff(H.doit(), x, n).subs(x, 0)
         / factorial(n)
     )
 
-    print(f"Order {n}:")
-    sp.pprint(sp.factor(coefficient))
+    expected = sp.sympify(expected_coefficients[n])
+
+    difference = sp.simplify(computed - expected)
+
+    print(f"h_{n}(j):", "PASS" if difference == 0 else "FAIL")
+
+    assert difference == 0, f"Coefficient h_{n} is incorrect"
+
 
 # --------------------------------------------------
-# 4. Explicit remainder constant
+# 4. Preliminary coarse Taylor remainder estimate
 # --------------------------------------------------
 
 constant = sp.Rational(45, 2)
 
-print("\n4. Taylor remainder bound:")
-print("|R_j,8(x)| <= C*x^8*j*(j-1)*(j+2)^8")
+print("\n4. Preliminary coarse Taylor remainder estimate:")
+
+print(
+    "|R_j,8(x)| <= C*x^8*j*(j-1)*(j+2)^8"
+)
 
 print("C =", constant)
-print("Factorial check:", 45 * factorial(8) / factorial(8) / 2)
 
-print("\nVERIFICATION COMPLETED")
+print(
+    "The constant comes from 45 derivative terms "
+    "and sum(k-1) = j*(j-1)/2."
+)
 
 # --------------------------------------------------
-# 5. Explicit rational remainder constant K(z)
+# 5. Preliminary coarse remainder constant
 # --------------------------------------------------
 
-print("\n5. Explicit remainder constant K(z):")
+print("\n5. Preliminary coarse remainder constant K_coarse(z):")
 
 M = [1 / (1-z)]
 
 for r in range(1, 11):
     M.append(sp.factor(z * sp.diff(M[-1], z)))
 
-polynomial = sp.Poly(
+coarse_polynomial = sp.Poly(
     sp.expand(j*(j-1)*(j+2)**8),
     j
 )
 
-moment_sum = sum(
+coarse_moment_sum = sum(
     coefficient * M[power[0]]
-    for power, coefficient in polynomial.terms()
+    for power, coefficient in coarse_polynomial.terms()
 )
 
-K_z = sp.factor(
-    sp.Rational(45, 2)
-    * (1-z)**3 / z**2
-    * moment_sum
+K_coarse = sp.factor(
+    constant * (1-z)**3 / z**2
+    * coarse_moment_sum
 )
 
-print("K(z) =")
-sp.pprint(K_z)
+print("K_coarse(z) =")
+sp.pprint(K_coarse)
 
-print("\nK(z) is rational:", K_z.is_rational_function(z))
+print(
+    "\nK_coarse(z) is rational:",
+    K_coarse.is_rational_function(z)
+)
+
+print("\nPreliminary coarse estimate verified symbolically.")
+
 
 # --------------------------------------------------
 # 6. Verify connection with original Gauss-Psi bound

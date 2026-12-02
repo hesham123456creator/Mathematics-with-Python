@@ -10,7 +10,12 @@ D(z)=\sum_{n=1}^{\infty}
 \qquad 0<z<1,
 \]
 
-where \(H_n\) denotes the nth harmonic number.
+where \(H_n\) denotes the \(n\)th harmonic number, defined by
+
+\[
+H_n=\sum_{k=1}^{n}\frac{1}{k},
+\qquad n\geq1.
+\]
 
 Throughout, let \(N\) be a nonnegative integer and \(p\) a positive
 integer. Thus \(m=N+p+1\geq 2\).
@@ -22,11 +27,6 @@ R_N(z)=\sum_{n=N+1}^{\infty}
 \frac{2H_n}{n+2}z^n.
 \]
 
-Put
-
-\[
-m=N+p+1.
-\]
 
 Define the sharper upper bound
 
@@ -73,12 +73,12 @@ Q_m(z)=
 
 ## 2. Exact series representation
 
-Using
+Using the identity
 \[
 H_{m+j}=H_m+
 \sum_{k=1}^{j}\frac{1}{m+k},
 \]
-we define the tail beginning at \(n=m\) by
+we write the tail beginning at \(n=m\) as
 \[
 T_m(z):=
 \sum_{n=m}^{\infty}\frac{2H_n}{n+2}z^n
@@ -87,7 +87,7 @@ T_m(z):=
 \frac{H_{m+j}}{m+j+2}z^j.
 \]
 
-Since \(m=N+p+1\), we have
+By the definition of \(m\), we have
 \[
 R_N(z)=L_p(N,z)+T_m(z).
 \]
@@ -122,18 +122,29 @@ H_j(x)=
 
 ## 3. Taylor expansion
 
-For fixed \(j\), write
+For fixed \(j\), write the Taylor expansion of \(H_j(x)\) about \(x=0\) through order seven as
 
 \[
 H_j(x)=
-\sum_{n=0}^{7}h_n(j)x^n+\mathcal R_j(x),
+\sum_{n=0}^{7}h_n(j)x^n+\rho_{j,8}(x),
 \]
 
 where
 
 \[
-h_n(j)=\frac{H_j^{(n)}(0)}{n!}.
+h_n(j)=\frac{H_j^{(n)}(0)}{n!},
+\qquad n=0,1,\ldots,7,
 \]
+
+and the eighth-order Taylor remainder is defined by
+
+\[
+\boxed{
+\rho_{j,8}(x):=
+H_j(x)-\sum_{n=0}^{7}h_n(j)x^n.
+}
+\]
+
 
 In particular,
 
@@ -141,7 +152,7 @@ In particular,
 h_0(j)=\frac{j(j-1)}{2}.
 \]
 
-The first seven nonconstant coefficients are
+The remaining coefficients are
 
 \[
 h_1(j)=
@@ -252,7 +263,7 @@ q_7(z)=
 
 ## 5. Improved explicit Taylor remainder estimate
 
-For fixed j and k, define
+For fixed  \(j\) and  \(k\), define
 
 \[
 f_{j,k}(x)=
@@ -302,7 +313,8 @@ S_j=
 \sum_{r+s+t=8}(j+2)^s k^t.
 \]
 
-Symbolic summation yields
+A direct evaluation of the finite sums over \(k\) and the indices
+\(r,s,t\), subject to \(r+s+t=8\), gives
 
 \[
 \begin{aligned}
@@ -379,9 +391,70 @@ K_8(z)=
 }
 \]
 
+### Comparison with the preliminary coarse constant
+
+Recall that the preliminary derivative estimate gives
+\[
+S_j\leq \frac{45}{2}j(j-1)(j+2)^8.
+\]
+
+Indeed, there are exactly
+
+\[
+\binom{10}{2}=45
+\]
+
+triples of nonnegative integers \((r,s,t)\) satisfying \(r+s+t=8\). Moreover, for \(1\leq k\leq j\),
+
+\[
+(j+2)^s k^t\leq(j+2)^8.
+\]
+
+Consequently,
+
+\[
+\begin{aligned}
+S_j
+&\leq 45(j+2)^8
+\sum_{k=1}^{j}(k-1)\\
+&=\frac{45}{2}j(j-1)(j+2)^8.
+\end{aligned}
+\]
+
+Define the corresponding preliminary coarse constant by
+\[
+K_{\mathrm{coarse}}(z)
+=
+\frac{45}{2}\frac{(1-z)^3}{z^2}
+\sum_{j=0}^{\infty}j(j-1)(j+2)^8z^j.
+\]
+
+Since both sides of the termwise inequality are nonnegative and the corresponding series converge for every \(0<z<1\), summing over \(j\geq0\) yields
+\[
+\begin{aligned}
+K_8(z)
+&=\frac{(1-z)^3}{z^2}
+\sum_{j=0}^{\infty}S_jz^j\\
+&\leq
+\frac{45}{2}\frac{(1-z)^3}{z^2}
+\sum_{j=0}^{\infty}j(j-1)(j+2)^8z^j\\
+&=K_{\mathrm{coarse}}(z).
+\end{aligned}
+\]
+
+Consequently,
+\[
+\boxed{
+K_8(z)\leq K_{\mathrm{coarse}}(z),
+\qquad 0<z<1.
+}
+\]
+
+Thus, the improved constant is no larger than the preliminary coarse constant throughout the entire interval.
+
 ## 7. Positivity of the improved constant
 
-Let P(z) denote the numerator of K_8(z).
+Let \(P(z)\) denote the numerator of \(K_8(z)\).
 
 Write
 
@@ -419,6 +492,16 @@ Since (1-z)^8 > 0, we conclude that
 \boxed{K_8(z)>0,\qquad 0<z<1.}
 \]
 
+Combining this positivity result with the comparison established
+in Section 6, we obtain
+
+\[
+\boxed{
+0<K_8(z)\leq K_{\mathrm{coarse}}(z),
+\qquad 0<z<1.
+}
+\]
+
 ## 8. Main theorem and numerical verification
 
 **Theorem.** For every integer \(m\geq 2\) and every fixed \(z\in(0,1)\), the normalized error associated with the sharper Gauss-Psi remainder upper bound satisfies
@@ -442,14 +525,14 @@ where
 
 Here \(q_0,\ldots,q_7\) are the explicit coefficients given in Section 4.
 
-At z = 0.7,
+At \(z=0.7\),
 
 \[
 K_8(0.7)\approx
 50648187350.4540466392.
 \]
 
-The symbolic verification independently reconstructs S_j, verifies the rational expression for K_8(z), and establishes its positivity on the full interval 0 < z < 1.
+The accompanying symbolic verification independently reconstructs \(S_j\), verifies the rational expression for \(K_8(z)\), and establishes its positivity throughout the interval \(0<z<1\).
 
 These results provide an explicit eighth-order remainder estimate with an improved constant.
 
@@ -477,16 +560,54 @@ Consequently,
 \leq \frac{8!S_j}{(1+u)^{11}}.
 \]
 
-Using the integral form of Taylor's remainder,
-
+Recall from Section 3 that the eighth-order Taylor remainder is
 \[
- \rho_{j,8}(x)
-=
-\frac{1}{7!}
-\int_0^x (x-u)^7H_j^{(8)}(u)\,du,
+\rho_{j,8}(x)
+:=
+H_j(x)-\sum_{n=0}^{7}h_n(j)x^n.
 \]
 
-we obtain
+Using the definitions of \(Q_m(z)\) and \(q_n(z)\), together with \(x=1/m\), we obtain the exact identity
+
+\[
+\begin{aligned}
+Q_m(z)-\sum_{n=0}^{7}\frac{q_n(z)}{m^n}
+&=
+\frac{(1-z)^3}{z^2}
+\sum_{j=0}^{\infty}z^j
+\left[
+H_j(1/m)-\sum_{n=0}^{7}\frac{h_n(j)}{m^n}
+\right]\\
+&=
+\frac{(1-z)^3}{z^2}
+\sum_{j=0}^{\infty}z^j
+\rho_{j,8}(1/m).
+\end{aligned}
+\]
+
+Consequently, the global remainder is given by
+
+\[
+\boxed{
+\mathcal R_8(m,z)
+=
+\frac{(1-z)^3}{z^2}
+\sum_{j=0}^{\infty}z^j
+\rho_{j,8}(1/m).
+}
+\]
+
+Since \(H_j\) is eight times continuously differentiable, the integral form of Taylor's theorem gives
+\[
+\boxed{
+\rho_{j,8}(x)
+=
+\frac{1}{7!}
+\int_0^x (x-u)^7H_j^{(8)}(u)\,du.
+}
+\]
+
+Applying the derivative bound to the integral representation, we obtain
 
 \[
 \begin{aligned}
@@ -534,10 +655,10 @@ In particular, since \(F(1/m)<1\), this bound is strictly sharper than the estim
 Moreover,
 
 \[
-\lim_{m\to\infty}F(1/m)=1,
+\lim_{m\to\infty}F(1/m)=1.
 \]
 
-so the refined estimate preserves the asymptotically optimal leading constant \(K_8(z)\).
+Thus, the refined finite-\(m\) estimate retains the same leading remainder constant \(K_8(z)\). Its asymptotic optimality is established rigorously in Section 10.
 
 This refinement provides a sharper finite-\(m\) remainder estimate without changing the eighth-order asymptotic constant.
 
@@ -608,4 +729,6 @@ for all integers \(m\geq2\).
 
 Finally, because \(F(1/m)\to1\) as \(m\to\infty\), the refined estimate in Section 9 has the same asymptotically optimal leading constant.
 
-Thus, \(K_8(z)\) is not merely a valid upper-bound constant: it is the exact leading constant in the asymptotic behavior of the eighth-order remainder.
+Thus, \(K_8(z)\) is not merely an admissible upper-bound
+constant; it is the exact asymptotic leading constant of
+the eighth-order remainder.
