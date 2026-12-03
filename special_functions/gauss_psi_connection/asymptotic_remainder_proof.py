@@ -72,7 +72,7 @@ H = (
 
 print("\n3. Taylor coefficients:")
 print(
-    "h_n(j) = H_j^(n)(0) / n!,",
+    "h_n(j) = F_j^(n)(0) / n!,",
     "for n = 0,...,7"
 )
 
@@ -119,7 +119,7 @@ constant = sp.Rational(45, 2)
 print("\n4. Preliminary coarse Taylor remainder estimate:")
 
 print(
-    "|R_j,8(x)| <= C*x^8*j*(j-1)*(j+2)^8"
+    "|rho_j,8(x)| <= C*x^8*j*(j-1)*(j+2)^8"
 )
 
 print("C =", constant)
@@ -134,6 +134,9 @@ print(
 # --------------------------------------------------
 
 print("\n5. Preliminary coarse remainder constant K_coarse(z):")
+
+# M_r(z) = sum_{j=0}^\infty j^r z^j
+# M_0(z) = 1/(1-z)
 
 M = [1 / (1-z)]
 
@@ -268,7 +271,9 @@ S_polynomial = (
 print("1. Independent S_j verification:")
 print("PASS:", sp.simplify(S_direct - S_polynomial) == 0)
 
-# Geometric moments
+# Geometric moments:
+# M_r(z) = sum_{j=0}^\infty j^r z^j
+# M_0(z) = 1/(1-z)
 
 M = [1 / (1-z)]
 
@@ -347,8 +352,6 @@ print("P(z) > 0 for 0 < z < 1:",
 
 print("K_8(z) > 0 for 0 < z < 1:",
       lower_positive)
-print("P(z) > 0 for 0 < z < 1: True")
-print("K_8(z) > 0 for 0 < z < 1: True")
 
 
 # --------------------------------------------------
@@ -387,27 +390,27 @@ v, x = sp.symbols("v x", nonnegative=True)
 
 kernel = (1-v)**7 / (1+v*x)**11
 
-F_derivative_kernel = sp.factor(
+Phi_derivative_kernel = sp.factor(
     8 * sp.diff(kernel, x)
 )
 
-print("\n2. Derivative of F(x) integrand:")
-print(F_derivative_kernel)
+print("\n2. Derivative of Phi(x) integrand:")
+print(Phi_derivative_kernel)
 
-# Verify F(0) = 1
-F_zero = sp.integrate(
+# Verify Phi(0) = 1
+Phi_zero = sp.integrate(
     8*(1-v)**7, (v, 0, 1)
 )
 
-print("\n3. F(0) =", F_zero)
-print("PASS:", F_zero == 1)
+print("\n3. Phi(0) =", Phi_zero)
+print("PASS:", Phi_zero == 1)
 
 # Numerical verification
 import mpmath as mp
 
 mp.mp.dps = 50
 
-def F_refined(x_value):
+def Phi_refined(x_value):
     return 8 * mp.quad(
         lambda t: (1-t)**7 /
         (1+t*x_value)**11,
@@ -421,14 +424,14 @@ test_values = [
     mp.mpf("0.2")
 ]
 
-print("\n4. Numerical verification of F(x):")
+print("\n4. Numerical verification of Phi(x):")
 
 for value in test_values:
-    result = F_refined(value)
+    result = Phi_refined(value)
     print(
         "x =", value,
-        "| F(x) =", mp.nstr(result, 20),
-        "| F(x) < 1:", result < 1
+        "| Phi(x) =", mp.nstr(result, 20),
+        "| Phi(x) < 1:", result < 1
     )
 
 print("\nREFINED REMAINDER VERIFICATION COMPLETED")

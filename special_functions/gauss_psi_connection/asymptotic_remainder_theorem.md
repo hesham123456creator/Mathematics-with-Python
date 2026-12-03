@@ -27,6 +27,7 @@ R_N(z)=\sum_{n=N+1}^{\infty}
 \frac{2H_n}{n+2}z^n.
 \]
 
+The quantity \(R_N(z)\) is the tail of the power series defining \(D(z)\), obtained after removing its first \(N\) terms.
 
 Define the sharper upper bound
 
@@ -108,13 +109,13 @@ Setting \(x=1/m\), we obtain
 \[
 Q_m(z)=
 \frac{(1-z)^3}{z^2}
-\sum_{j=0}^{\infty}z^j H_j(x),
+\sum_{j=0}^{\infty}z^j F_j(x),
 \]
 
 where
 
 \[
-H_j(x)=
+F_j(x)=
 \frac{1}{(1+x)(1+(j+2)x)}
 \sum_{k=1}^{j}
 \frac{k-1}{1+kx}.
@@ -122,17 +123,17 @@ H_j(x)=
 
 ## 3. Taylor expansion
 
-For fixed \(j\), write the Taylor expansion of \(H_j(x)\) about \(x=0\) through order seven as
+For each fixed nonnegative integer \(j\), the function \(F_j(x)\) admits the Taylor expansion about \(x=0\) through order seven as
 
 \[
-H_j(x)=
+F_j(x)=
 \sum_{n=0}^{7}h_n(j)x^n+\rho_{j,8}(x),
 \]
 
 where
 
 \[
-h_n(j)=\frac{H_j^{(n)}(0)}{n!},
+h_n(j)=\frac{F_j^{(n)}(0)}{n!},
 \qquad n=0,1,\ldots,7,
 \]
 
@@ -141,7 +142,7 @@ and the eighth-order Taylor remainder is defined by
 \[
 \boxed{
 \rho_{j,8}(x):=
-H_j(x)-\sum_{n=0}^{7}h_n(j)x^n.
+F_j(x)-\sum_{n=0}^{7}h_n(j)x^n.
 }
 \]
 
@@ -263,13 +264,15 @@ q_7(z)=
 
 ## 5. Improved explicit Taylor remainder estimate
 
-For fixed  \(j\) and  \(k\), define
+For each nonnegative integer \(j\) and each integer \(k\) satisfying \(1\leq k\leq j\), define
 
 \[
 f_{j,k}(x)=
 \frac{1}
 {(1+x)(1+(j+2)x)(1+kx)}.
 \]
+
+Here \(r,s,t\) range over nonnegative integers satisfying \(r+s+t=8\).
 
 Leibniz's rule gives
 
@@ -296,13 +299,13 @@ Consequently,
 Since
 
 \[
-H_j(x)=\sum_{k=1}^{j}(k-1)f_{j,k}(x),
+F_j(x)=\sum_{k=1}^{j}(k-1)f_{j,k}(x),
 \]
 
 we obtain
 
 \[
-0\leq H_j^{(8)}(x)\leq 8!S_j,
+0\leq F_j^{(8)}(x)\leq 8!S_j,
 \]
 
 where
@@ -325,12 +328,12 @@ S_j=\frac{j(j-1)}{2520}\big(&4861j^8+65541j^7\\
 \end{aligned}
 \]
 
-Taylor's theorem therefore gives
+For \(x\geq 0\), Taylor's theorem therefore gives
 
 \[
 \boxed{
 \left|
-H_j(x)-\sum_{n=0}^{7}h_n(j)x^n
+F_j(x)-\sum_{n=0}^{7}h_n(j)x^n
 \right|
 \leq x^8S_j.
 }
@@ -343,9 +346,7 @@ in \(j\) of degree 10. Consequently, the series
 \[
 \sum_{j=0}^{\infty}S_jz^j
 \]
-converges. Thus, the series of absolute Taylor remainder
-bounds is convergent, which justifies summing the estimates
-term by term. We obtain
+converges. Hence, the Taylor remainder bounds form a convergent series, and the estimates may be summed term by term. We obtain
 \[
 \left|
 Q_m(z)-\sum_{n=0}^{7}\frac{q_n(z)}{m^n}
@@ -445,7 +446,7 @@ K_8(z)
 Consequently,
 \[
 \boxed{
-K_8(z)\leq K_{\mathrm{coarse}}(z),
+0<K_8(z)\leq K_{\mathrm{coarse}}(z),
 \qquad 0<z<1.
 }
 \]
@@ -474,7 +475,7 @@ P_0(z)={}&9z^8+1400z^6+50622z^5\\
 \end{aligned}
 \]
 
-For 0 < z < 1, every term of P_0(z) is positive and
+For \(0<z<1\), every term of \(P_0(z)\) is positive and
 
 \[
 96z^6(1-z)>0.
@@ -486,7 +487,7 @@ Therefore,
 P(z)>0.
 \]
 
-Since (1-z)^8 > 0, we conclude that
+Since \((1-z)^8>0\), we conclude that
 
 \[
 \boxed{K_8(z)>0,\qquad 0<z<1.}
@@ -502,9 +503,9 @@ in Section 6, we obtain
 }
 \]
 
-## 8. Main theorem and numerical verification
+## 8. Main theorem and numerical evaluation
 
-**Theorem.** For every integer \(m\geq 2\) and every fixed \(z\in(0,1)\), the normalized error associated with the sharper Gauss-Psi remainder upper bound satisfies
+**Theorem.** For every integer \(m\geq 2\) and every \(z\in(0,1)\), the normalized error associated with the sharper Gauss-Psi remainder upper bound satisfies
 
 \[
 \boxed{
@@ -514,7 +515,7 @@ Q_m(z)=
 }
 \]
 
-where
+Here \(\mathcal R_8(m,z)\) denotes the remainder after truncating the expansion at order \(m^{-7}\). Moreover, the remainder satisfies
 
 \[
 \boxed{
@@ -523,7 +524,7 @@ where
 }
 \]
 
-Here \(q_0,\ldots,q_7\) are the explicit coefficients given in Section 4.
+The coefficients \(q_0,\ldots,q_7\) are given explicitly in Section 4.
 
 At \(z=0.7\),
 
@@ -556,7 +557,7 @@ Since \(j+2\geq 1\) and \(k\geq 1\), for every \(u\geq0\),
 Consequently,
 
 \[
-0\leq H_j^{(8)}(u)
+0\leq F_j^{(8)}(u)
 \leq \frac{8!S_j}{(1+u)^{11}}.
 \]
 
@@ -564,7 +565,7 @@ Recall from Section 3 that the eighth-order Taylor remainder is
 \[
 \rho_{j,8}(x)
 :=
-H_j(x)-\sum_{n=0}^{7}h_n(j)x^n.
+F_j(x)-\sum_{n=0}^{7}h_n(j)x^n.
 \]
 
 Using the definitions of \(Q_m(z)\) and \(q_n(z)\), together with \(x=1/m\), we obtain the exact identity
@@ -576,7 +577,7 @@ Q_m(z)-\sum_{n=0}^{7}\frac{q_n(z)}{m^n}
 \frac{(1-z)^3}{z^2}
 \sum_{j=0}^{\infty}z^j
 \left[
-H_j(1/m)-\sum_{n=0}^{7}\frac{h_n(j)}{m^n}
+F_j(1/m)-\sum_{n=0}^{7}\frac{h_n(j)}{m^n}
 \right]\\
 &=
 \frac{(1-z)^3}{z^2}
@@ -597,13 +598,13 @@ Consequently, the global remainder is given by
 }
 \]
 
-Since \(H_j\) is eight times continuously differentiable, the integral form of Taylor's theorem gives
+Since \(F_j\) is eight times continuously differentiable, the integral form of Taylor's theorem gives
 \[
 \boxed{
 \rho_{j,8}(x)
 =
 \frac{1}{7!}
-\int_0^x (x-u)^7H_j^{(8)}(u)\,du.
+\int_0^x (x-u)^7F_j^{(8)}(u)\,du.
 }
 \]
 
@@ -616,27 +617,22 @@ Applying the derivative bound to the integral representation, we obtain
 8S_j\int_0^x
 \frac{(x-u)^7}{(1+u)^{11}}\,du\\
 &=
-x^8S_j F(x),
+x^8S_j \Phi(x),
 \end{aligned}
 \]
 
-where
+This motivates the introduction of the refinement factor \(\Phi\), defined by
 
 \[
 \boxed{
-F(x)=8\int_0^1
+\Phi(x)=8\int_0^1
 \frac{(1-t)^7}{(1+tx)^{11}}\,dt.
 }
 \]
 
-For \(x>0\),
+For \(x>0\), the integrand is positive on \(0\leq t<1\), and its denominator is strictly greater than one for \(0<t<1\). Hence \(0<\Phi(x)<1\). At \(x=0\), direct evaluation gives \(\Phi(0)=1\).
 
-\[
-0<F(x)<1,
-\qquad F(0)=1.
-\]
-
-Summing the refined Taylor remainder estimates over \(j\), with the same convergence justification as in Section 6, gives the following result.
+Summing the refined Taylor remainder estimates over \(j\), and using the convergence established in Section 6, yields the following result.
 
 **Refined remainder theorem.** For every integer \(m\geq2\) and every \(z\in(0,1)\),
 
@@ -646,16 +642,16 @@ Summing the refined Taylor remainder estimates over \(j\), with the same converg
 Q_m(z)-\sum_{n=0}^{7}\frac{q_n(z)}{m^n}
 \right|
 \leq
-\frac{K_8(z)}{m^8}F(1/m).
+\frac{K_8(z)}{m^8}\Phi(1/m).
 }
 \]
 
-In particular, since \(F(1/m)<1\), this bound is strictly sharper than the estimate in Section 8.
+In particular, since \(\Phi(1/m)<1\), this bound is strictly sharper than the estimate in Section 8.
 
 Moreover,
 
 \[
-\lim_{m\to\infty}F(1/m)=1.
+\lim_{m\to\infty}\Phi(1/m)=1.
 \]
 
 Thus, the refined finite-\(m\) estimate retains the same leading remainder constant \(K_8(z)\). Its asymptotic optimality is established rigorously in Section 10.
@@ -671,12 +667,15 @@ For each fixed \(j\), Taylor's theorem gives
 
 \[
 \lim_{x\to 0^+}\frac{\rho_{j,8}(x)}{x^8}
-=\frac{H_j^{(8)}(0)}{8!}
+=\frac{F_j^{(8)}(0)}{8!}
 =S_j.
 \]
 
-Moreover, the original remainder estimate established in Section 5 yields
-
+Moreover, the integral representation established in Section 9 shows that
+\[
+\rho_{j,8}(x)\geq 0,\qquad x\geq0.
+\]
+Combining this nonnegativity with the original remainder estimate established in Section 5, we obtain
 \[
 0\leq \frac{\rho_{j,8}(x)}{x^8}\leq S_j,
 \qquad x>0.
@@ -690,7 +689,7 @@ Fix \(z\in(0,1)\). Since \(S_j\) is a polynomial in \(j\), the series
 
 converges.
 
-Consequently, the dominated convergence theorem for series applies, with the summable majorant \(S_jz^j\). Taking \(x=1/m\), we obtain
+The pointwise convergence and the summable majorant \(S_jz^j\) therefore allow us to apply the dominated convergence theorem for series. Taking \(x=1/m\), we obtain
 
 \[
 \begin{aligned}
@@ -718,16 +717,24 @@ m^8\left|\mathcal R_8(m,z)\right|
 }
 \]
 
-This establishes the asymptotic optimality of \(K_8(z)\). In particular, for any fixed \(z\in(0,1)\), no constant \(C(z)<K_8(z)\) can satisfy
+This establishes the asymptotic optimality of \(K_8(z)\). Indeed, if a constant \(C(z)<K_8(z)\) satisfied
 
 \[
 \left|\mathcal R_8(m,z)\right|
 \leq \frac{C(z)}{m^8}
 \]
 
-for all integers \(m\geq2\).
+for all integers \(m\geq2\), then
 
-Finally, because \(F(1/m)\to1\) as \(m\to\infty\), the refined estimate in Section 9 has the same asymptotically optimal leading constant.
+\[
+K_8(z)
+=\lim_{m\to\infty}m^8|\mathcal R_8(m,z)|
+\leq C(z),
+\]
+
+which is a contradiction.
+
+Finally, because \(\Phi(1/m)\to1\) as \(m\to\infty\), the refined estimate in Section 9 has the same asymptotically optimal leading constant.
 
 Thus, \(K_8(z)\) is not merely an admissible upper-bound
 constant; it is the exact asymptotic leading constant of
