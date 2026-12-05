@@ -1,6 +1,6 @@
 # An Explicit Asymptotic Expansion for the Gauss-Psi Remainder Bound
 
-## 1. Definitions
+## 1. Introduction and preliminaries
 
 Let
 
@@ -17,8 +17,78 @@ H_n=\sum_{k=1}^{n}\frac{1}{k},
 \qquad n\geq1.
 \]
 
-Throughout, let \(N\) be a nonnegative integer and \(p\) a positive
-integer. Thus \(m=N+p+1\geq 2\).
+The harmonic numbers are related to the digamma function by
+the classical identity
+\[
+H_n=\psi(n+1)+\gamma,
+\]
+where \(\psi\) denotes the digamma function and \(\gamma\)
+is the Euler--Mascheroni constant
+(see [2, equation (5.4.14)]). Consequently, the function \(D(z)\) admits the equivalent representation
+\[
+D(z)=2\sum_{n=1}^{\infty}
+\frac{\psi(n+1)+\gamma}{n+2}z^n.
+\]
+
+The Gauss hypergeometric function is defined by the power series
+\[
+{}_2F_1(a,b;c;z)
+=
+\sum_{n=0}^{\infty}
+\frac{(a)_n(b)_n}{(c)_n n!}z^n,
+\qquad |z|<1,
+\]
+where \(a,b,c\) are complex parameters, with
+\(c\notin\{0,-1,-2,\ldots\}\), and \((a)_n\) denotes the
+Pochhammer symbol (rising factorial), defined by
+\[
+(a)_0=1,\qquad
+(a)_n=a(a+1)\cdots(a+n-1),\quad n\geq1.
+\]
+For the standard definition and properties of this function,
+see [2, Section 15.2].
+
+Moreover, using the Pochhammer symbol \((a)_n\), the defining
+series can be recognized as a parameter derivative of the
+Gauss hypergeometric function:
+\[
+D(z)=
+\left.
+\frac{\partial}{\partial a}
+{}_2F_1(a,2;3;z)
+\right|_{a=1}.
+\]
+For further background on parameter derivatives of the
+Gauss hypergeometric function, see
+[3].
+
+Indeed, for every integer \(n\geq1\), we have
+\[
+\left.\frac{d}{da}(a)_n\right|_{a=1}
+=n!H_n,
+\qquad
+\frac{(2)_n}{(3)_n}=\frac{2}{n+2}.
+\]
+For \(n=0\), the derivative of \((a)_0=1\) is zero.
+
+Since the hypergeometric series and its derivative with respect to \(a\) converge locally uniformly for \(a\) in a neighborhood of \(1\) and \(z\) in compact subsets of the unit disk \(|z|<1\), term-by-term differentiation is justified. Substituting the above identities into the differentiated series, and evaluating at \(a=1\), yields precisely the defining series for \(D(z)\).
+
+The series defining \(D(z)\) also admits the closed-form representation
+
+\[
+D(z)=\frac{2}{z^2}
+\left[
+-z-(1-z)\ln(1-z)
++\frac12\ln^2(1-z)
+\right],
+\qquad 0<z<1.
+\]
+
+This identity follows from the classical generating function of the harmonic numbers (see [1, Section 7.4, equation (7.57)]). The digamma and hypergeometric representations above provide additional perspectives on the same function. In the present work, we focus on explicit upper bounds for the truncation remainder of its defining power series and on a detailed asymptotic analysis of the associated normalized error.
+
+Rigorous computation of generalized hypergeometric functions, including bounds for the tails of convergent series and extensions to parameter derivatives using truncated power-series arithmetic, has been studied by Johansson [4, Sections 2.3 and 4.1]. The present work considers a more specialized problem: the asymptotic analysis of the remainder associated with the Gauss–Psi series. We derive an explicit higher-order expansion of a normalized remainder, establish a rational eighth-order remainder constant, and obtain a refined finite-index estimate together with an asymptotic optimality result.
+
+Throughout, let \(N\) be a nonnegative integer and \(p\) a positive integer. Thus, \(m=N+p+1\geq 2\).
 
 The remainder after the first \(N\) terms is
 
@@ -29,7 +99,7 @@ R_N(z)=\sum_{n=N+1}^{\infty}
 
 The quantity \(R_N(z)\) is the tail of the power series defining \(D(z)\), obtained after removing its first \(N\) terms.
 
-Define the sharper upper bound
+Define the following explicit upper bound
 
 \[
 U_{\mathrm{new}}(N,z,p)
@@ -38,7 +108,7 @@ L_p(N,z)
 +
 2z^m\left[
 \frac{1}{(m+1)(1-z)}
-+C_m S_m(z)
++C_m A_m(z)
 \right],
 \]
 
@@ -51,7 +121,7 @@ C_m=H_m-\frac{m+2}{m+1},
 and
 
 \[
-S_m(z)=
+A_m(z)=
 \sum_{j=0}^{\infty}
 \frac{z^j}{m+j+2}.
 \]
@@ -92,7 +162,33 @@ By the definition of \(m\), we have
 \[
 R_N(z)=L_p(N,z)+T_m(z).
 \]
-
+Using the definitions of \(C_m\) and \(H_{m+j}\), we obtain, for every integer \(j\geq 0\),
+\[
+\frac{1}{m+1}
++\frac{C_m-H_{m+j}}{m+j+2}
+=
+\frac{1}{(m+1)(m+j+2)}
+\sum_{k=1}^{j}\frac{k-1}{m+k}.
+\]
+To make the identity explicit, we use
+\[
+C_m-H_{m+j}
+=-\frac{m+2}{m+1}
+-\sum_{k=1}^{j}\frac{1}{m+k}.
+\]
+Consequently,
+\[
+\begin{aligned}
+&\frac{1}{m+1}
++\frac{C_m-H_{m+j}}{m+j+2}\\
+&=\frac{1}{(m+1)(m+j+2)}
+\left[
+j-(m+1)\sum_{k=1}^{j}\frac{1}{m+k}
+\right]\\
+&=\frac{1}{(m+1)(m+j+2)}
+\sum_{k=1}^{j}\frac{k-1}{m+k}.
+\end{aligned}
+\]
 Consequently, direct subtraction gives
 \[
 \boxed{
@@ -104,6 +200,14 @@ U_{\mathrm{new}}(N,z,p)-R_N(z)
 \sum_{k=1}^{j}\frac{k-1}{m+k}.
 }
 \]
+
+Since \(m\geq2\) and \(0<z<1\), every term in the series on the right-hand side is nonnegative. The series converges, and therefore the exact representation immediately yields
+\[
+\boxed{
+U_{\mathrm{new}}(N,z,p)\geq R_N(z).
+}
+\]
+Thus, \(U_{\mathrm{new}}(N,z,p)\) is indeed an upper bound for the remainder \(R_N(z)\).
 
 Setting \(x=1/m\), we obtain
 \[
@@ -288,6 +392,8 @@ f_{j,k}^{(8)}(x)
 
 For \(x\geq 0\), all denominators are at least one.
 
+Since \(r+s+t=8\) is even, every term in the expression for \(f_{j,k}^{(8)}(x)\) is nonnegative.
+
 Consequently,
 
 \[
@@ -405,7 +511,7 @@ Indeed, there are exactly
 \binom{10}{2}=45
 \]
 
-triples of nonnegative integers \((r,s,t)\) satisfying \(r+s+t=8\). Moreover, for \(1\leq k\leq j\),
+triples of nonnegative integers \((r,s,t)\) satisfying \(r+s+t=8\). Moreover, for \(1\leq k\leq j\) and every triple \((r,s,t)\) satisfying \(r+s+t=8\),
 
 \[
 (j+2)^s k^t\leq(j+2)^8.
@@ -505,7 +611,7 @@ in Section 6, we obtain
 
 ## 8. Main theorem and numerical evaluation
 
-**Theorem.** For every integer \(m\geq 2\) and every \(z\in(0,1)\), the normalized error associated with the sharper Gauss-Psi remainder upper bound satisfies
+**Theorem.** For every integer \(m\geq 2\) and every \(z\in(0,1)\), the normalized error associated with the Gauss-Psi remainder upper bound satisfies
 
 \[
 \boxed{
@@ -535,8 +641,7 @@ K_8(0.7)\approx
 
 The accompanying symbolic verification independently reconstructs \(S_j\), verifies the rational expression for \(K_8(z)\), and establishes its positivity throughout the interval \(0<z<1\).
 
-These results provide an explicit eighth-order remainder estimate with an improved constant.
-
+These results provide an explicit eighth-order remainder estimate with a positive rational remainder constant  \(K_8(z)\), whose asymptotic optimality is established in Section 10.
 
 ## 9. Refined finite-\(m\) remainder bound
 
@@ -598,7 +703,7 @@ Consequently, the global remainder is given by
 }
 \]
 
-Since \(F_j\) is eight times continuously differentiable, the integral form of Taylor's theorem gives
+Since \(F_j\) is eight times continuously differentiable on \([0,\infty)\), the integral form of Taylor's theorem gives
 \[
 \boxed{
 \rho_{j,8}(x)
@@ -617,7 +722,7 @@ Applying the derivative bound to the integral representation, we obtain
 8S_j\int_0^x
 \frac{(x-u)^7}{(1+u)^{11}}\,du\\
 &=
-x^8S_j \Phi(x),
+x^8S_j \Phi(x).
 \end{aligned}
 \]
 
@@ -689,7 +794,9 @@ Fix \(z\in(0,1)\). Since \(S_j\) is a polynomial in \(j\), the series
 
 converges.
 
-The pointwise convergence and the summable majorant \(S_jz^j\) therefore allow us to apply the dominated convergence theorem for series. Taking \(x=1/m\), we obtain
+For each fixed \(j\), the quotient converges to \(S_j\) as \(x\to0^+\). Moreover, the terms are dominated by the summable sequence \(S_jz^j\). The dominated convergence theorem for series therefore permits us to interchange the limit and the infinite sum.
+
+Taking \(x=1/m\), we obtain
 
 \[
 \begin{aligned}
@@ -717,25 +824,72 @@ m^8\left|\mathcal R_8(m,z)\right|
 }
 \]
 
-This establishes the asymptotic optimality of \(K_8(z)\). Indeed, if a constant \(C(z)<K_8(z)\) satisfied
+This establishes the asymptotic optimality of \(K_8(z)\) as the leading constant in the eighth-order remainder estimate. Indeed, suppose that, for some fixed \(z\in(0,1)\), a constant \(C(z)<K_8(z)\) satisfied
 
 \[
 \left|\mathcal R_8(m,z)\right|
 \leq \frac{C(z)}{m^8}
 \]
 
-for all integers \(m\geq2\), then
+for all sufficiently large integers \(m\). Multiplying by \(m^8\) and taking the limit would give
 
 \[
 K_8(z)
-=\lim_{m\to\infty}m^8|\mathcal R_8(m,z)|
+=\lim_{m\to\infty}m^8\left|\mathcal R_8(m,z)\right|
 \leq C(z),
 \]
 
 which is a contradiction.
 
+This optimality concerns the leading constant in the asymptotic behavior of the eighth-order remainder. It does not assert optimality of the original upper bound \(U_{\mathrm{new}}(N,z,p)\) among all possible upper bounds.
+
 Finally, because \(\Phi(1/m)\to1\) as \(m\to\infty\), the refined estimate in Section 9 has the same asymptotically optimal leading constant.
 
-Thus, \(K_8(z)\) is not merely an admissible upper-bound
-constant; it is the exact asymptotic leading constant of
-the eighth-order remainder.
+
+## 11. Conclusion
+
+In this work, we have established a refined upper bound for the remainder \(R_N(z)\) associated with the series
+
+\[
+D(z)=\sum_{n=1}^{\infty}\frac{2H_n}{n+2}z^n,
+\qquad 0<z<1.
+\]
+
+The main results can be summarized as follows:
+
+1. We derived an explicit upper bound \(U_{\mathrm{new}}(N,z,p)\) and established an exact representation for the difference between this bound and the remainder.
+
+2. We introduced the normalized error \(Q_m(z)\) and obtained an explicit asymptotic expansion through the term of order \(m^{-7}\).
+
+3. We established an eighth-order remainder estimate with an explicit positive rational constant \(K_8(z)\).
+
+4. We refined the finite-\(m\) estimate by introducing the factor \(\Phi(1/m)\), which is strictly less than one for every finite \(m\geq2\).
+
+5. We proved the asymptotic optimality of \(K_8(z)\) as the leading constant in the eighth-order remainder estimate.
+
+In particular, for each fixed \(z\in(0,1)\), the normalized error satisfies
+
+\[
+Q_m(z)\longrightarrow 1
+\qquad (m\to\infty),
+\]
+
+and consequently,
+
+\[
+U_{\mathrm{new}}(N,z,p)-R_N(z)
+\sim
+\frac{2z^{m+2}}{m^3(1-z)^3}.
+\]
+
+These results provide explicit error estimates together with a precise description of their asymptotic behavior.
+
+## 12. References
+
+[1] R. L. Graham, D. E. Knuth, and O. Patashnik, *Concrete Mathematics: A Foundation for Computer Science*, 2nd ed., Addison-Wesley, Reading, MA, 1994.
+
+[2] NIST Digital Library of Mathematical Functions, Release 1.2.8, September 15, 2026. F. W. J. Olver, A. B. Olde Daalhuis, D. W. Lozier, B. I. Schneider, R. F. Boisvert, C. W. Clark, B. R. Miller, B. V. Saunders, H. S. Cohl, and M. A. McClain, eds. National Institute of Standards and Technology. https://dlmf.nist.gov/.
+
+[3] L. U. Ancarani and G. Gasaneo, “Derivatives of any order of the Gaussian hypergeometric function \({}_2F_1(a,b,c;z)\) with respect to the parameters \(a\), \(b\) and \(c\),” *Journal of Physics A: Mathematical and Theoretical*, vol. 42, 395208, 2009. https://doi.org/10.1088/1751-8113/42/39/395208.
+
+[4] F. Johansson, “Computing hypergeometric functions rigorously,” *ACM Transactions on Mathematical Software*, vol. 45, no. 3, pp. 1–26, 2019. https://doi.org/10.1145/3328732.
