@@ -1,4 +1,4 @@
-# An Explicit Asymptotic Expansion for the Gauss-Psi Remainder Bound
+# An Explicit Asymptotic Expansion for the Gauss–Psi Remainder Bound
 
 ## 1. Introduction and preliminaries
 
@@ -48,9 +48,7 @@ Pochhammer symbol (rising factorial), defined by
 For the standard definition and properties of this function,
 see [2, Section 15.2].
 
-Moreover, using the Pochhammer symbol \((a)_n\), the defining
-series can be recognized as a parameter derivative of the
-Gauss hypergeometric function:
+The defining series can therefore be expressed as a parameter derivative of the Gauss hypergeometric function:
 \[
 D(z)=
 \left.
@@ -58,9 +56,7 @@ D(z)=
 {}_2F_1(a,2;3;z)
 \right|_{a=1}.
 \]
-For further background on parameter derivatives of the
-Gauss hypergeometric function, see
-[3].
+For further background on parameter derivatives of the Gauss hypergeometric function, see [3].
 
 Indeed, for every integer \(n\geq1\), we have
 \[
@@ -86,7 +82,7 @@ D(z)=\frac{2}{z^2}
 
 This identity follows from the classical generating function of the harmonic numbers (see [1, Section 7.4, equation (7.57)]). The digamma and hypergeometric representations above provide additional perspectives on the same function. In the present work, we focus on explicit upper bounds for the truncation remainder of its defining power series and on a detailed asymptotic analysis of the associated normalized error.
 
-Rigorous computation of generalized hypergeometric functions, including bounds for the tails of convergent series and extensions to parameter derivatives using truncated power-series arithmetic, has been studied by Johansson [4, Sections 2.3 and 4.1]. The present work considers a more specialized problem: the asymptotic analysis of the remainder associated with the Gauss–Psi series. We derive an explicit higher-order expansion of a normalized remainder, establish a rational eighth-order remainder constant, and obtain a refined finite-index estimate together with an asymptotic optimality result.
+Rigorous computation of generalized hypergeometric functions, including bounds for the tails of convergent series and extensions to parameter derivatives using truncated power-series arithmetic, has been studied by Johansson [4, Sections 2.3 and 4.1]. The present work considers a more specialized problem: the asymptotic analysis of the remainder associated with the harmonic-number series \(D(z)\), which we also express through the digamma function. We derive an explicit higher-order expansion of a normalized remainder, establish a rational eighth-order remainder constant, and obtain a refined finite-index estimate together with an asymptotic optimality result.
 
 Throughout, let \(N\) be a nonnegative integer and \(p\) a positive integer. Thus, \(m=N+p+1\geq 2\).
 
@@ -97,7 +93,7 @@ R_N(z)=\sum_{n=N+1}^{\infty}
 \frac{2H_n}{n+2}z^n.
 \]
 
-The quantity \(R_N(z)\) is the tail of the power series defining \(D(z)\), obtained after removing its first \(N\) terms.
+The quantity \(R_N(z)\) is the tail of the power series defining \(D(z)\), obtained after removing the terms with indices \(1,\ldots,N\).
 
 Define the following explicit upper bound
 
@@ -189,7 +185,7 @@ j-(m+1)\sum_{k=1}^{j}\frac{1}{m+k}
 \sum_{k=1}^{j}\frac{k-1}{m+k}.
 \end{aligned}
 \]
-Consequently, direct subtraction gives
+Substituting this identity into the difference between the upper bound and the remainder gives
 \[
 \boxed{
 U_{\mathrm{new}}(N,z,p)-R_N(z)
@@ -201,12 +197,39 @@ U_{\mathrm{new}}(N,z,p)-R_N(z)
 }
 \]
 
-Since \(m\geq2\) and \(0<z<1\), every term in the series on the right-hand side is nonnegative. The series converges, and therefore the exact representation immediately yields
+Since \(m\geq2\) and \(0<z<1\), every term in the series on the right-hand side is nonnegative.
+Moreover, the inner sum is strictly positive for every \(j\geq2\). 
+The series converges by comparison with a geometric series. Indeed, since
+\[
+0\leq \frac{k-1}{m+k}\leq 1
+\qquad (1\leq k\leq j),
+\]
+we have
+\[
+\begin{aligned}
+0
+&\leq
+\frac{1}{(m+1)(m+j+2)}
+\sum_{k=1}^{j}\frac{k-1}{m+k}\\
+&\leq
+\frac{j}{(m+1)(m+j+2)}
+\leq \frac{1}{m+1}.
+\end{aligned}
+\]
+Hence, the series is dominated by
+\[
+\frac{1}{m+1}\sum_{j=0}^{\infty}z^j,
+\]
+which converges for \(0<z<1\).
+
+Consequently, the exact difference is strictly positive, and we obtain
 \[
 \boxed{
-U_{\mathrm{new}}(N,z,p)\geq R_N(z).
+U_{\mathrm{new}}(N,z,p)>R_N(z),
+\qquad 0<z<1.
 }
 \]
+
 Thus, \(U_{\mathrm{new}}(N,z,p)\) is indeed an upper bound for the remainder \(R_N(z)\).
 
 Setting \(x=1/m\), we obtain
@@ -227,8 +250,7 @@ F_j(x)=
 
 ## 3. Taylor expansion
 
-For each fixed nonnegative integer \(j\), the function \(F_j(x)\) admits the Taylor expansion about \(x=0\) through order seven as
-
+For each fixed nonnegative integer \(j\), Taylor's theorem gives the expansion of \(F_j(x)\) about \(x=0\) through order seven:
 \[
 F_j(x)=
 \sum_{n=0}^{7}h_n(j)x^n+\rho_{j,8}(x),
@@ -392,7 +414,7 @@ f_{j,k}^{(8)}(x)
 
 For \(x\geq 0\), all denominators are at least one.
 
-Since \(r+s+t=8\) is even, every term in the expression for \(f_{j,k}^{(8)}(x)\) is nonnegative.
+Since \(r+s+t=8\), the sign factor in each term is \((-1)^8=1\). Thus, every term in the expression for \(f_{j,k}^{(8)}(x)\) is nonnegative.
 
 Consequently,
 
@@ -448,11 +470,9 @@ F_j(x)-\sum_{n=0}^{7}h_n(j)x^n
 ## 6. Improved explicit remainder constant
 
 For each fixed \(0<z<1\), the quantity \(S_j\) is a polynomial
-in \(j\) of degree 10. Consequently, the series
-\[
-\sum_{j=0}^{\infty}S_jz^j
-\]
-converges. Hence, the Taylor remainder bounds form a convergent series, and the estimates may be summed term by term. We obtain
+in \(j\) of degree 10.
+Consequently, the series \(\sum_{j=0}^{\infty}S_jz^j\) converges. 
+The Taylor remainder bounds are therefore summable, which justifies summing the Taylor expansions term by term. It follows that
 \[
 \left|
 Q_m(z)-\sum_{n=0}^{7}\frac{q_n(z)}{m^n}
@@ -641,7 +661,7 @@ K_8(0.7)\approx
 
 The accompanying symbolic verification independently reconstructs \(S_j\), verifies the rational expression for \(K_8(z)\), and establishes its positivity throughout the interval \(0<z<1\).
 
-These results provide an explicit eighth-order remainder estimate with a positive rational remainder constant  \(K_8(z)\), whose asymptotic optimality is established in Section 10.
+These results provide an explicit eighth-order remainder estimate with the positive rational function \(K_8(z)\), which serves as the remainder constant for each fixed \(z\in(0,1)\). Its asymptotic optimality is established in Section 10.
 
 ## 9. Refined finite-\(m\) remainder bound
 
