@@ -1,0 +1,381 @@
+# Nielsen Beta Function
+
+## 1. Introduction
+
+This project studies the ordinary Nielsen beta function, including its analytical properties, integral and series representations, recurrence relation, derivatives, asymptotic expansion, and rigorous inequalities.
+
+The function is defined for \(x>0\) by
+
+\[
+\boxed{
+\beta(x)=\sum_{n=0}^{\infty}\frac{(-1)^n}{x+n}
+}
+\]
+
+It is also known as the ordinary Dirichlet beta-type function associated with the digamma function.
+
+## 2. Mathematical Representations
+
+### 2.1 Digamma representation
+
+The function admits the representation
+
+\[
+\boxed{
+\beta(x)=\frac12\left[
+\psi\left(\frac{x+1}{2}\right)
+-\psi\left(\frac{x}{2}\right)
+\right]
+}
+\]
+
+where \(\psi\) denotes the digamma function.
+
+### 2.2 Integral representation
+
+For \(x>0\),
+
+\[
+\boxed{
+\beta(x)=\int_0^1\frac{t^{x-1}}{1+t}\,dt
+}
+\]
+
+This representation is particularly useful for establishing positivity, monotonicity, convexity, and inequalities.
+
+### 2.3 Positive series representation
+
+An accelerated positive-term representation is
+
+\[
+\boxed{
+\beta(x)=
+\sum_{k=0}^{\infty}
+\frac{k!}{2^{k+1}(x)_{k+1}}
+}
+\]
+
+where
+
+\[
+(x)_{k+1}=x(x+1)\cdots(x+k)
+\]
+
+is the rising factorial.
+
+The terms can be computed recursively:
+
+\[
+T_0=\frac{1}{2x},
+\qquad
+T_{k+1}=T_k\frac{k+1}{2(x+k+1)}.
+\]
+
+## 3. Recurrence Relation
+
+The Nielsen beta function satisfies
+
+\[
+\boxed{
+\beta(x)+\beta(x+1)=\frac1x
+}
+\]
+
+This identity is used to verify the numerical implementation.
+
+Some exact values are
+
+\[
+\beta(1)=\ln 2,
+\]
+
+\[
+\beta(2)=1-\ln 2,
+\]
+
+\[
+\beta(3)=\ln 2-\frac12.
+\]
+
+## 4. Analytical Properties
+
+### 4.1 Positivity
+
+From the integral representation,
+
+\[
+\beta(x)=\int_0^1\frac{t^{x-1}}{1+t}\,dt,
+\]
+
+the integrand is strictly positive for \(0<t<1\). Therefore,
+
+\[
+\boxed{\beta(x)>0,\qquad x>0.}
+\]
+
+### 4.2 Strict monotonicity
+
+Differentiating under the integral sign gives
+
+\[
+\boxed{
+\beta'(x)=
+\int_0^1\frac{t^{x-1}\ln t}{1+t}\,dt.
+}
+\]
+
+Since \(\ln t<0\) for \(0<t<1\), we obtain
+
+\[
+\boxed{\beta'(x)<0,\qquad x>0.}
+\]
+
+Thus, the function is strictly decreasing.
+
+### 4.3 Strict convexity
+
+Differentiating once more gives
+
+\[
+\boxed{
+\beta''(x)=
+\int_0^1\frac{t^{x-1}(\ln t)^2}{1+t}\,dt.
+}
+\]
+
+The integrand is strictly positive for \(0<t<1\). Hence,
+
+\[
+\boxed{\beta''(x)>0,\qquad x>0.}
+\]
+
+Therefore, the function is strictly convex.
+
+### 4.4 Limiting behavior
+
+As \(x\to0^+\), the recurrence relation gives
+
+\[
+\beta(x)=\frac1x-\beta(x+1),
+\]
+
+and consequently,
+
+\[
+\boxed{\lim_{x\to0^+}\beta(x)=+\infty.}
+\]
+
+Furthermore, the integral representation implies
+
+\[
+0<\beta(x)<\int_0^1t^{x-1}\,dt=\frac1x.
+\]
+
+Therefore,
+
+\[
+\boxed{\lim_{x\to\infty}\beta(x)=0.}
+\]
+
+The horizontal asymptote at infinity is \(y=0\).
+
+## 5. Asymptotic Expansion
+
+Using the substitution \(t=e^{-u}\), the integral representation becomes
+
+\[
+\beta(x)=\int_0^\infty
+\frac{e^{-xu}}{1+e^{-u}}\,du.
+\]
+
+Near \(u=0\), the kernel has the expansion
+
+\[
+\frac{1}{1+e^{-u}}
+=
+\frac12+\frac{u}{4}
+-\frac{u^3}{48}
++\frac{u^5}{480}
+-\frac{17u^7}{80640}
++\cdots.
+\]
+
+Applying Watson's lemma yields the asymptotic expansion
+
+\[
+\boxed{
+\begin{aligned}
+\beta(x)\sim{}&
+\frac{1}{2x}
++\frac{1}{4x^2}
+-\frac{1}{8x^4}
++\frac{1}{4x^6}\\
+&-\frac{17}{16x^8}
++\frac{31}{4x^{10}}
+-\cdots,
+\qquad x\to\infty.
+\end{aligned}
+}
+\]
+
+This is an asymptotic expansion, not necessarily a convergent series.
+
+### Numerical comparison
+
+The implementation compares the exact digamma evaluation with successive asymptotic approximations for selected positive values of \(x\).
+
+The numerical results show that including more terms substantially improves the approximation for sufficiently large \(x\).
+
+## 6. Rigorous Two-Sided Bounds
+
+For every \(x>0\), the ordinary Nielsen beta function satisfies
+
+\[
+\boxed{
+\frac{1}{2x}+\frac{1}{4x^2}-\frac{1}{8x^4}
+<
+\beta(x)
+<
+\frac{1}{2x}+\frac{1}{4x^2}.
+}
+\]
+
+### Proof
+
+Starting from the integral representation and using \(t=e^{-u}\), we have
+
+\[
+\beta(x)=\int_0^\infty
+\frac{e^{-xu}}{1+e^{-u}}\,du.
+\]
+
+For \(u>0\),
+
+\[
+\frac12+\frac{u}{4}-\frac{u^3}{48}
+<
+\frac{1}{1+e^{-u}}
+<
+\frac12+\frac{u}{4}.
+\]
+
+These inequalities follow from
+
+\[
+v-\frac{v^3}{3}<\tanh v<v,
+\qquad v>0,
+\]
+
+by setting \(v=u/2\) and using
+
+\[
+\frac{1}{1+e^{-u}}
+=
+\frac12+\frac12\tanh\left(\frac{u}{2}\right).
+\]
+
+Multiplying by \(e^{-xu}\) and integrating over \((0,\infty)\), we obtain
+
+\[
+\begin{aligned}
+\beta(x)
+&>
+\frac12\int_0^\infty e^{-xu}\,du
++\frac14\int_0^\infty ue^{-xu}\,du\\
+&\quad-\frac1{48}\int_0^\infty u^3e^{-xu}\,du\\
+&=
+\frac{1}{2x}+\frac{1}{4x^2}-\frac{1}{8x^4}.
+\end{aligned}
+\]
+
+Similarly,
+
+\[
+\begin{aligned}
+\beta(x)
+&<
+\frac12\int_0^\infty e^{-xu}\,du
++\frac14\int_0^\infty ue^{-xu}\,du\\
+&=
+\frac{1}{2x}+\frac{1}{4x^2}.
+\end{aligned}
+\]
+
+This proves the two-sided inequality.
+
+### Numerical verification
+
+The Python implementation verifies the bounds at the following eight test points:
+
+\[
+x\in\{0.5,1,2,5,10,20,50,100\}.
+\]
+
+All eight numerical tests returned `True`.
+
+The numerical tests provide computational confirmation, while the integral argument establishes the result analytically.
+
+### Graphical illustration
+
+The following figure illustrates the exact function and its rigorous
+lower and upper bounds.
+
+![Nielsen Beta Function: Two-Sided Bounds](nielsen_beta_bounds.png)
+
+## 7. Python Implementation
+
+The project implements several numerical approaches to evaluate the Nielsen beta function.
+
+### Implemented functions
+
+| Function | Purpose |
+|---|---|
+| `beta_digamma(x)` | Evaluation using the digamma representation |
+| `beta_series(x)` | Evaluation using the positive-term series |
+| `beta_integral(x)` | Evaluation using numerical quadrature |
+| `beta_recurrence_residual(x)` | Verification of the recurrence relation |
+| `beta_positivity(x)` | Numerical positivity test |
+| `beta_derivative(x)` | Evaluation of the first derivative |
+| `beta_second_derivative(x)` | Evaluation of the second derivative |
+| `beta_asymptotic(x, order)` | Asymptotic approximation |
+| `beta_first_bounds(x)` | Evaluation of the rigorous two-sided bounds |
+
+### Requirements
+
+The implementation uses:
+
+- Python
+- NumPy
+- SciPy
+- Matplotlib
+
+Install the required packages with:
+
+```bash
+pip install numpy scipy matplotlib
+```
+
+### Running the project
+
+From the project directory, run:
+
+```bash
+python nielsen_beta.py
+```
+
+The program compares the numerical representations, checks the recurrence relation, tests positivity, investigates monotonicity and convexity, compares asymptotic approximations, and verifies the two-sided bounds.
+
+## 8. Conclusion
+
+The project provides a computational and analytical study of the ordinary Nielsen beta function.
+
+The main results include:
+
+- Equivalent digamma, integral, and series representations.
+- A functional recurrence relation.
+- Strict positivity and strict monotonicity.
+- Strict convexity.
+- An asymptotic expansion as \(x\to\infty\).
+- Explicit rigorous two-sided bounds.
+
+The numerical implementation supports the analytical investigation and provides a framework for further study of inequalities and refinements for the Nielsen beta function.
