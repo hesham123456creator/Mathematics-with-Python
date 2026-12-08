@@ -485,3 +485,101 @@ The main results include:
 - Explicit rigorous two-sided bounds.
 
 The numerical implementation supports the analytical investigation and provides a framework for further study of inequalities and refinements for the Nielsen beta function.
+
+## Hypergeometric Representations
+
+This extension studies hypergeometric representations of the ordinary
+Nielsen beta function and its derivatives.
+
+### 1. Original hypergeometric representation
+
+For \(x>0\), the Nielsen beta function admits the representation
+
+\[
+\boxed{
+\beta(x)=\frac{1}{x}\,
+{}_2F_1(1,x;x+1;-1).
+}
+\]
+
+This identity follows from the Gauss hypergeometric series and the
+Pochhammer relation
+
+\[
+\frac{(x)_n}{(x+1)_n}=\frac{x}{x+n}.
+\]
+
+### 2. Pfaff transformation
+
+Applying Pfaff's transformation gives an alternative representation:
+
+\[
+\boxed{
+\beta(x)=\frac{1}{2x}\,
+{}_2F_1\left(1,1;x+1;\frac12\right).
+}
+\]
+
+Equivalently, this yields the positive-term series
+
+\[
+\boxed{
+\beta(x)=\frac{1}{2x}
+\sum_{n=0}^{\infty}
+\frac{n!}{(x+1)_n\,2^n}.
+}
+\]
+
+This representation is particularly useful for numerical evaluation
+and for investigating new inequalities and bounds.
+
+### 3. Hypergeometric representations of the derivatives
+
+For every nonnegative integer \(m\),
+
+\[
+\boxed{
+\beta^{(m)}(x)=
+\frac{(-1)^m m!}{x^{m+1}}
+{}_{m+2}F_{m+1}
+\left(
+\begin{matrix}
+1,\underbrace{x,\ldots,x}_{m+1}\\
+\underbrace{x+1,\ldots,x+1}_{m+1}
+\end{matrix};-1
+\right).
+}
+\]
+
+An independent integral representation is
+
+\[
+\beta^{(m)}(x)=
+\int_0^1
+\frac{t^{x-1}(\ln t)^m}{1+t}\,dt.
+\]
+
+Consequently, the Nielsen beta function is completely monotonic:
+
+\[
+\boxed{
+(-1)^m\beta^{(m)}(x)>0,
+\qquad x>0,\quad m=0,1,2,\ldots
+}
+\]
+
+### 4. Numerical verification
+
+The script `hypergeometric_connection.py` provides numerical
+verification of:
+
+- The original hypergeometric representation.
+- The representation obtained through Pfaff's transformation.
+- The generalized hypergeometric formulas for derivatives of orders
+  \(m=0,\ldots,4\).
+- Complete monotonicity for derivative orders \(m=0,\ldots,5\).
+
+The numerical results are compared with independent digamma and
+integral representations using arbitrary-precision arithmetic
+provided by `mpmath`.
+
