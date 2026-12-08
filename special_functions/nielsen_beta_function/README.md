@@ -365,7 +365,113 @@ python nielsen_beta.py
 
 The program compares the numerical representations, checks the recurrence relation, tests positivity, investigates monotonicity and convexity, compares asymptotic approximations, and verifies the two-sided bounds.
 
-## 8. Conclusion
+
+## 8. Sharpness and Asymptotic Quality of the Improved Bounds
+
+The improved two-sided inequalities established in this project are
+
+\[
+L(x)<\beta(x)<U_6(x),\qquad x>0,
+\]
+
+where
+
+\[
+L(x)=\frac{1}{2x}+\frac{1}{4x^2}-\frac{1}{8x^4}
+\]
+
+and
+
+\[
+U_6(x)=L(x)+\frac{1}{4x^6}.
+\]
+
+For the numerical implementation, we also retain the original upper bound
+
+\[
+U_2(x)=\frac{1}{2x}+\frac{1}{4x^2}.
+\]
+
+Since
+
+\[
+U_6(x)-U_2(x)=\frac{2-x^2}{8x^6},
+\]
+
+the sharper global upper estimate is obtained by taking
+
+\[
+\boxed{\beta(x)<\min\{U_2(x),U_6(x)\},\qquad x>0.}
+\]
+
+In particular, \(U_6\) is sharper for \(x>\sqrt{2}\), while \(U_2\) is sharper for \(0<x<\sqrt{2}\).
+
+Define the lower-bound and upper-bound errors by
+
+\[
+E_L(x)=\beta(x)-L(x),
+\]
+
+and
+
+\[
+E_U(x)=U_6(x)-\beta(x).
+\]
+
+Using the asymptotic expansion
+
+\[
+\beta(x)=
+\frac{1}{2x}+\frac{1}{4x^2}
+-\frac{1}{8x^4}+\frac{1}{4x^6}
+-\frac{17}{16x^8}+O(x^{-10}),
+\]
+
+we obtain
+
+\[
+E_L(x)=\frac{1}{4x^6}
+-\frac{17}{16x^8}+O(x^{-10}),
+\]
+
+and
+
+\[
+E_U(x)=\frac{17}{16x^8}+O(x^{-10}).
+\]
+
+Consequently,
+
+\[
+\boxed{\lim_{x\to\infty}4x^6E_L(x)=1}
+\]
+
+and
+
+\[
+\boxed{\lim_{x\to\infty}
+\frac{16x^8}{17}E_U(x)=1.}
+\]
+
+These limits show that the lower-bound error is asymptotically of order \(x^{-6}\), whereas the upper-bound error is of order \(x^{-8}\).
+
+### Numerical sharpness study
+
+The following table illustrates the convergence of the normalized errors.
+
+| \(x\) | \(4x^6E_L(x)\) | \(\frac{16x^8}{17}E_U(x)\) |
+|---:|---:|---:|
+| 5 | 0.86545166 | 0.79146080 |
+| 10 | 0.96029990 | 0.93411997 |
+| 20 | 0.98956360 | 0.98224960 |
+| 30 | 0.99531555 | 0.99200156 |
+| 50 | 0.99830615 | 0.99638180 |
+
+Both normalized errors approach 1 as \(x\) increases, in agreement with the theoretical asymptotic results.
+
+Thus, the improved upper bound provides a substantially sharper asymptotic estimate than the lower bound, with an error of order \(x^{-8}\).
+
+## 9. Conclusion
 
 The project provides a computational and analytical study of the ordinary Nielsen beta function.
 

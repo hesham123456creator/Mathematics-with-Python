@@ -99,7 +99,7 @@ def beta_asymptotic(x, order=4):
     return sum(terms[:order])
 
 def beta_first_bounds(x):
-    """First rigorous two-sided asymptotic bounds."""
+    """Rigorous two-sided bounds for the ordinary Nielsen beta function."""
     if x <= 0:
         raise ValueError("x must be positive.")
 
@@ -109,10 +109,19 @@ def beta_first_bounds(x):
         - 1 / (8 * x**4)
     )
 
-    upper = (
+    upper_original = (
         1 / (2 * x)
         + 1 / (4 * x**2)
     )
+
+    upper_improved = (
+        1 / (2 * x)
+        + 1 / (4 * x**2)
+        - 1 / (8 * x**4)
+        + 1 / (4 * x**6)
+    )
+
+    upper = min(upper_original, upper_improved)
 
     return lower, upper
 
