@@ -1,0 +1,24 @@
+RIGOROUS INTERVAL SIGN VERIFICATION
+============================================================
+PASS: sign certified on [1.0, 5.16] using 4160 subintervals.
+PASS: sign certified on [5.18, 20.0] using 14820 subintervals.
+============================================================
+Positive interval: True
+Negative interval: True
+
+DERIVATIVE SIGN VERIFICATION
+============================================================
+PASS: H'(t) < 0 on [5.16, 5.18]
+Uniqueness in bracket: True
+
+VERIFICATION NEAR THE ORIGIN
+============================================================
+FAIL: positivity not certified
+Interval: 0.1 0.101
+H enclosure: [-23.6444128584225838730408805883644243475590734, 23.6460497916361096530510694271806227966329488]
+Near-origin interval: False
+
+STABLE NEAR-ORIGIN VERIFICATION
+============================================================
+PASS: stable positivity certified on [0.1, 1.0] using 900 subintervals.
+Stable interval result: True
