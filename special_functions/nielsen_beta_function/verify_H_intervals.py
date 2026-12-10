@@ -1,5 +1,6 @@
 
 import mpmath as mp
+from decimal import Decimal
 
 iv = mp.iv
 iv.dps = 40
@@ -30,11 +31,12 @@ def H_interval(T):
 def verify_sign(a, b, step, positive=True):
     """Certify the sign on a compact interval."""
 
-    a = mp.mpf(a)
-    b = mp.mpf(b)
-    step = mp.mpf(step)
+    a = Decimal(a)
+    b = Decimal(b)
+    step = Decimal(step)
 
-    count = int(mp.ceil((b - a) / step))
+    length = b - a
+    count = int(length // step) + int(length % step != 0)
 
     for i in range(count):
         left = a + i * step
@@ -127,11 +129,13 @@ if __name__ == "__main__":
     print("\nDERIVATIVE SIGN VERIFICATION")
     print("=" * 60)
 
-    a = mp.mpf("5.16")
-    b = mp.mpf("5.18")
-    step = mp.mpf("0.001")
 
-    count = int(mp.ceil((b - a) / step))
+    a = Decimal("5.16")
+    b =  Decimal("5.18")
+    step =  Decimal("0.001")
+
+    length = b - a
+    count = int(length // step) + int(length % step != 0)
     decreasing_ok = True
 
     for i in range(count):
@@ -203,8 +207,9 @@ def H_interval_stable(T, right):
         Kp = Kp * T + c
 
     # Cauchy remainder bound, multiplied by 15
-    err = 15 * (right / 2)**21 / (1 - right / 2)
-    remainder = iv.mpf([str(-err), str(err)])
+    b = iv.mpf(str(right))
+    err = 15 * (b / 2)**21 / (1 - b / 2)
+    remainder = iv.mpf([-1, 1]) * err
 
     q = iv.exp(-T)
 
@@ -220,11 +225,12 @@ def H_interval_stable(T, right):
 
 
 def verify_stable_origin_interval():
-    a = mp.mpf("0.1")
-    b = mp.mpf("1")
-    step = mp.mpf("0.001")
+    a =  Decimal("0.1")
+    b =  Decimal("1")
+    step =  Decimal("0.001")
 
-    count = int(mp.ceil((b - a) / step))
+    length = b - a
+    count = int(length // step) + int(length % step != 0)
 
     for i in range(count):
         left = a + i * step

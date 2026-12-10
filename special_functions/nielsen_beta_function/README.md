@@ -406,6 +406,146 @@ the sharper global upper estimate is obtained by taking
 
 In particular, \(U_6\) is sharper for \(x>\sqrt{2}\), while \(U_2\) is sharper for \(0<x<\sqrt{2}\).
 
+
+### Proof of the Improved Upper Bound
+
+We prove that, for every \(x>0\),
+
+\[
+\boxed{
+\beta(x)<
+\frac{1}{2x}+\frac{1}{4x^2}
+-\frac{1}{8x^4}+\frac{1}{4x^6}.
+}
+\]
+
+We first establish the auxiliary inequality
+
+\[
+\boxed{
+\tanh v<v-\frac{v^3}{3}+\frac{2v^5}{15},
+\qquad v>0.
+}
+\]
+
+**Proof of the auxiliary inequality.**
+
+Define
+
+\[
+g(v)=v-\frac{v^3}{3}+\frac{2v^5}{15}-\tanh v.
+\]
+
+Differentiation gives
+
+\[
+g'(v)=\tanh^2v-v^2+\frac{2v^4}{3}.
+\]
+
+We first recall that
+
+\[
+\tanh v>v-\frac{v^3}{3},
+\qquad v>0.
+\]
+
+Indeed, the function
+
+\[
+f(v)=\tanh v-v+\frac{v^3}{3}
+\]
+
+satisfies
+
+\[
+f'(v)=v^2-\tanh^2v>0,
+\]
+
+because \(0<\tanh v<v\). Since \(f(0)=0\), the inequality follows.
+
+For \(0<v<\sqrt{3/2}\), the quantity \(v-v^3/3\) is positive. Squaring the preceding inequality yields
+
+\[
+\tanh^2v>
+\left(v-\frac{v^3}{3}\right)^2
+=
+v^2-\frac{2v^4}{3}+\frac{v^6}{9}.
+\]
+
+Consequently,
+
+\[
+g'(v)>\frac{v^6}{9}>0.
+\]
+
+For \(v\geq\sqrt{3/2}\), we have
+
+\[
+\frac{2v^4}{3}-v^2\geq0,
+\]
+
+and hence
+
+\[
+g'(v)=\tanh^2v+
+\left(\frac{2v^4}{3}-v^2\right)>0.
+\]
+
+Thus \(g'(v)>0\) for all \(v>0\). Since \(g(0)=0\), we conclude that \(g(v)>0\), proving the auxiliary inequality.
+
+**Proof of the improved upper bound.**
+
+Using the identity
+
+\[
+\frac{1}{1+e^{-u}}
+=
+\frac12+\frac12\tanh\left(\frac{u}{2}\right),
+\]
+
+the auxiliary inequality, with \(v=u/2\), gives
+
+\[
+\frac{1}{1+e^{-u}}
+<
+\frac12+\frac{u}{4}
+-\frac{u^3}{48}+\frac{u^5}{480},
+\qquad u>0.
+\]
+
+Recall the integral representation
+
+\[
+\beta(x)=
+\int_0^\infty
+\frac{e^{-xu}}{1+e^{-u}}\,du.
+\]
+
+Multiplying the pointwise inequality by \(e^{-xu}>0\)
+and integrating over \((0,\infty)\), we obtain
+
+\[
+\begin{aligned}
+\beta(x)
+&<
+\frac12\int_0^\infty e^{-xu}\,du
++\frac14\int_0^\infty ue^{-xu}\,du\\
+&\quad-\frac1{48}\int_0^\infty u^3e^{-xu}\,du
++\frac1{480}\int_0^\infty u^5e^{-xu}\,du\\
+&=
+\frac{1}{2x}+\frac{1}{4x^2}
+-\frac{1}{8x^4}+\frac{1}{4x^6}.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{\beta(x)<U_6(x),\qquad x>0.}
+\]
+
+This completes the proof.
+
 Define the lower-bound and upper-bound errors by
 
 \[
