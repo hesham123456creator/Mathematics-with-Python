@@ -202,8 +202,8 @@ def H_interval_stable(T, right):
     for c in reversed(coeffs):
         Kp = Kp * T + c
 
-    # Cauchy remainder bound, multiplied by 12
-    err = 12 * (right / 2)**21 / (1 - right / 2)
+    # Cauchy remainder bound, multiplied by 15
+    err = 15 * (right / 2)**21 / (1 - right / 2)
     remainder = iv.mpf([str(-err), str(err)])
 
     q = iv.exp(-T)
@@ -290,8 +290,13 @@ def verify_analytical_origin_certificate():
     h2 = H_poly.coeff_monomial(z**2)
     h3 = H_poly.coeff_monomial(z**3)
 
+    h0 = H_poly.coeff_monomial(z**0)
+    h1 = H_poly.coeff_monomial(z**1)
+
     coefficient_ok = (
-        h2 == sp.Rational(13, 160)
+        h0 == 0
+        and h1 == 0
+        and h2 == sp.Rational(13, 160)
         and h3 == 0
         and all(
             abs(H_poly.coeff_monomial(z**k)) < 2
@@ -313,7 +318,7 @@ def verify_analytical_origin_certificate():
         + sp.Rational(14, 128) * 9**6
     )
 
-    total_bound = 12 + P_bound
+    total_bound = 15 + P_bound
     cauchy_ok = total_bound < 600000
 
     print("Cauchy bound for |H(z)|:", total_bound)
