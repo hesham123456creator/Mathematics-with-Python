@@ -1,0 +1,103 @@
+RIGOROUS VERIFICATION RESULTS
+============================
+
+FULL-STRIP HORIZONTAL BOUNDARY CERTIFICATION
+Rectangle: -2 <= Re(s) <= -1, |Im(s)| <= 3.1944
+Subsegments per horizontal side: 2000
+Taylor remainder allowance per digamma: [+/- 1.61e-8]
+
+Bottom
+  Certified segments: 2000
+  Failed segments: 0
+  RESULT: PASS
+
+Top
+  Certified segments: 2000
+  Failed segments: 0
+  RESULT: PASS
+
+FULL-STRIP VERTICAL BOUNDARY CERTIFICATION
+Rectangle: -2 <= Re(s) <= -1, |Im(s)| <= 3.1944
+Subsegments per vertical side: 2000
+Taylor remainder allowance per digamma: [+/- 1.01e-6]
+Uniform bound used for |psi''|: 3
+
+Right side (Re s = -1)
+  Certified segments: 2000
+  Failed segments: 0
+  RESULT: PASS
+
+Left side (Re s = -2)
+  Certified segments: 2000
+  Failed segments: 0
+  RESULT: PASS
+
+FULL-STRIP POLYGON WINDING CERTIFICATION
+Rectangle: -2 <= Re(s) <= -1, |Im(s)| <= 3.1944
+Horizontal edges per side: 2000
+Vertical edges per side: 2000
+Total polygon edges: 8000
+Evaluating full-strip representation of F(s)...
+
+Vertices evaluated: 8000
+  Processed edges: 2000
+  Processed edges: 4000
+  Processed edges: 6000
+  Processed edges: 8000
+
+Total argument-change enclosure:
+[12.56637061435917295385057353311801153678867759750042328 +/- 5.31e-54]
+
+Winding-number enclosure:
+[2.000000000000000000000000000000000000000000000000000000 +/- 2.25e-55]
+
+Smallest certified lower bound for Re(z_next/z_current):
+[0.9946733408479263783440342176990510991563910882783800438113 +/- 2.63e-59]
+
+RESULT: PASS
+The polygon winding number is rigorously certified as 2.
+INTERVAL NEWTON / BANACH CERTIFICATION
+Working precision: 80 decimal digits
+Rectangular box coordinate half-width: [1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-12 +/- 8.37e-94]
+
+Upper-half-plane candidate
+  Newton-refined enclosure:
+    [-1.34652 +/- 5.03e-6] + [1.05516 +/- 1.59e-6]j
+  Exact center used for the certificate:
+    [-1.3465164914758603341117355717730399946004712217171054069503887405096059964244041 +/- 2.19e-80] + [1.0551600642781702896603400721698354229152805039528336068787412117040370214698173 +/- 1.43e-80]j
+  |F(center)| enclosure:
+    [2.1023317147927343278058550437345618949452359169145042062154107233e-15 +/- 4.88e-80]
+  Fixed preconditioner d:
+    [0.90883417588102522624914312632543498173699050243389513517079824829490285655090174 +/- 3.93e-81] + [3.0620646962691400952522260515997218908706418738510797936542743011182984934922767 +/- 2.59e-80]j
+  Contraction factor Q:
+    [+/- 8.93e-10]
+  Bound for |T(z)-center| on the box:
+    [6.5819e-16 +/- 5.25e-21]
+  Coordinate half-width R:
+    [1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-12 +/- 8.37e-94]
+  Q < 1: True
+  Self-map condition: True
+  RESULT: PASS
+
+Lower-half-plane candidate
+  Newton-refined enclosure:
+    [-1.34652 +/- 5.03e-6] + [-1.05516 +/- 1.59e-6]j
+  Exact center used for the certificate:
+    [-1.3465164914758603341117355717730399946004712217171054069503887405096059964244041 +/- 2.19e-80] + [-1.0551600642781702896603400721698354229152805039528336068787412117040370214698173 +/- 1.43e-80]j
+  |F(center)| enclosure:
+    [2.1023317147927343278058550437345618949452359169145042062154107233e-15 +/- 4.88e-80]
+  Fixed preconditioner d:
+    [0.90883417588102522624914312632543498173699050243389513517079824829490285655090174 +/- 3.93e-81] + [-3.0620646962691400952522260515997218908706418738510797936542743011182984934922767 +/- 2.59e-80]j
+  Contraction factor Q:
+    [+/- 8.93e-10]
+  Bound for |T(z)-center| on the box:
+    [6.5819e-16 +/- 5.25e-21]
+  Coordinate half-width R:
+    [1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-12 +/- 8.37e-94]
+  Q < 1: True
+  Self-map condition: True
+  RESULT: PASS
+
+OVERALL: PASS
+Each box contains exactly one zero of F, hence of D.
+The contraction certificate also proves each zero is simple.
