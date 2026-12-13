@@ -59,7 +59,20 @@ def certify_root(label, start_im):
     # On the whole box, |T'(z)| = |1-F'(z)/d| <= Q.
     Q = abs(1 - fp_box / d)
     center_step = abs(f_center / d)
-    image_bound = center_step + Q * SQRT2 * R
+
+    # Bound the actual coordinate displacements of the Arb box from c.
+    # Arb addition may enlarge the represented radii slightly through
+    # outward rounding, so do not replace these by the nominal R.
+    dx = abs(box.real.mid() - c.real)
+    dy = abs(box.imag.mid() - c.imag)
+    rx = dx + box.real.rad()
+    ry = dy + box.imag.rad()
+    mx = box.real.rad() - dx
+    my = box.imag.rad() - dy
+    rho = (rx * rx + ry * ry).sqrt()
+
+    # Correct self-map estimate for every point in the actual Arb box.
+    image_bound = center_step + Q * rho
 
     print(label)
     print("  Newton-refined enclosure:")
@@ -72,12 +85,20 @@ def certify_root(label, start_im):
     print("   ", d)
     print("  Contraction factor Q:")
     print("   ", Q)
+    print("  Distance bound from center to box:")
+    print("   ", rho)
     print("  Bound for |T(z)-center| on the box:")
     print("   ", image_bound)
-    print("  Coordinate half-width R:")
-    print("   ", R)
+    print("  Maximum real displacement:")
+    print("   ", rx)
+    print("  Maximum imaginary displacement:")
+    print("   ", ry)
+    print("  Minimum real inward margin:")
+    print("   ", mx)
+    print("  Minimum imaginary inward margin:")
+    print("   ", my)
     q_ok = Q < arb(1)
-    map_ok = image_bound < R
+    map_ok = image_bound < min(mx, my)
     print("  Q < 1:", q_ok)
     print("  Self-map condition:", map_ok)
 
