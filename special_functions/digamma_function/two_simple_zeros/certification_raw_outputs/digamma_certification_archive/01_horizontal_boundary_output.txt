@@ -1,0 +1,17 @@
+Command:
+python /home/heshahesh/certify_full_strip_horizontal.py
+
+FULL-STRIP HORIZONTAL BOUNDARY CERTIFICATION
+Rectangle: -2 <= Re(s) <= -1, |Im(s)| <= 3.1944
+Subsegments per horizontal side: 2000
+Taylor remainder allowance per digamma: [+/- 1.61e-8]
+
+Bottom
+  Certified segments: 2000
+  Failed segments: 0
+  RESULT: PASS
+
+Top
+  Certified segments: 2000
+  Failed segments: 0
+  RESULT: PASS

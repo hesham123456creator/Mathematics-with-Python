@@ -1,0 +1,18 @@
+Command:
+python /home/heshahesh/certify_full_strip_vertical.py
+
+FULL-STRIP VERTICAL BOUNDARY CERTIFICATION
+Rectangle: -2 <= Re(s) <= -1, |Im(s)| <= 3.1944
+Subsegments per vertical side: 2000
+Taylor remainder allowance per digamma: [+/- 1.01e-6]
+Uniform bound used for |psi''|: 3
+
+Right side (Re s = -1)
+  Certified segments: 2000
+  Failed segments: 0
+  RESULT: PASS
+
+Left side (Re s = -2)
+  Certified segments: 2000
+  Failed segments: 0
+  RESULT: PASS

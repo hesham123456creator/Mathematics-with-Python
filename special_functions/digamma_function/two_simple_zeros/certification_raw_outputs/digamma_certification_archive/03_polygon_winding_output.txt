@@ -1,0 +1,27 @@
+Command:
+python /home/heshahesh/certify_full_strip_winding.py
+
+FULL-STRIP POLYGON WINDING CERTIFICATION
+Rectangle: -2 <= Re(s) <= -1, |Im(s)| <= 3.1944
+Horizontal edges per side: 2000
+Vertical edges per side: 2000
+Total polygon edges: 8000
+Evaluating full-strip representation of F(s)...
+
+Vertices evaluated: 8000
+  Processed edges: 2000
+  Processed edges: 4000
+  Processed edges: 6000
+  Processed edges: 8000
+
+Total argument-change enclosure:
+[12.56637061435917295385057353311801153678867759750042328 +/- 5.31e-54]
+
+Winding-number enclosure:
+[2.000000000000000000000000000000000000000000000000000000 +/- 2.25e-55]
+
+Smallest certified lower bound for Re(z_next/z_current):
+[0.9946733408479263783440342176990510991563910882783800438113 +/- 2.63e-59]
+
+RESULT: PASS
+The polygon winding number is rigorously certified as 2.
