@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\D}{D}
+\newcommand{\F}{F}
+\newcommand{\psiF}{\psi}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\wind}{\operatorname{wind}}
+
+\title{Two Simple Zeros of a Digamma Difference in the Strip\\[-2pt]
+\large An Analytic Localization and Interval-Arithmetic Certification}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the zeros in the vertical strip $-2<\Re s<-1$ of
+\[
+\D(s)=s\left[\psiF\!\left(\frac{s+1}{2}\right)-\psiF\!\left(\frac{s}{2}\right)\right].
+\]
+An integral representation gives an explicit global bound on the imaginary parts of all zeros in the strip. We then apply the argument principle to a holomorphic regularization on the closed rectangle $-2\leq\Re s\leq-1$, $|\Im s|\leq3.1944$. The boundary nonvanishing and winding number are certified by Arb ball arithmetic and Taylor remainder bounds. Finally, two disjoint Banach fixed-point certificates isolate a conjugate pair of simple zeros. The reported certificates give exactly two zeros, counted with multiplicity, in the strip.
+\end{abstract}
+
+\section{Statement of the result}
+
+Let
+\begin{equation}\label{eq:D-def}
+\D(s)=s\left[\psiF\!\left(\frac{s+1}{2}\right)-\psiF\!\left(\frac{s}{2}\right)\right],
+\end{equation}
+where $\psiF$ denotes the digamma function.
+
+\begin{theorem}\label{thm:main}
+The function $\D$ has exactly two zeros in the strip
+\[
+-2<\Re s<-1.
+\]
+Both zeros are simple. They are a conjugate pair, numerically located near
+\begin{equation}\label{eq:zeros}
+s_\pm=-1.3465164914758603341
+\pm1.0551600642781702897\,i.
+\end{equation}
+More precisely, each zero is contained in one of two disjoint closed Arb rectangles centered at the high-precision centers recorded in Section~\ref{sec:newton}. Their actual coordinate half-widths, as represented by Arb after outward rounding, are approximately $1.0000000027804607783\times10^{-12}$; the nominal radius supplied to the computation is $10^{-12}$.
+\end{theorem}
+
+The proof has two parts. First, an analytic estimate places every zero in a bounded rectangle. Second, an interval-certified argument-principle computation counts the zeros in that rectangle. The local fixed-point certificates independently verify the existence, uniqueness, and simplicity of the two zeros.
+
+\section{An integral representation}
+
+Put
+\[
+f(t)=\frac{1}{1+e^{-t}},\qquad
+q(t)=\frac{2+e^{-t}}{(1+e^{-t})^2}=2f(t)-f'(t),
+\]
+and, for $\Re z>0$, define
+\begin{equation}\label{eq:H-def}
+H(z)=\int_0^\infty e^{-zt}q(t)\,dt.
+\end{equation}
+Also set
+\[
+A(z)=\int_0^\infty\frac{e^{-zt}}{1+e^{-t}}\,dt.
+\]
+The substitution $u=e^{-t}$ and the standard digamma integral identity give
+\begin{equation}\label{eq:A-digamma}
+A(z)=\int_0^1\frac{u^{z-1}}{1+u}\,du
+=\frac12\left[\psiF\!\left(\frac{z+1}{2}\right)-\psiF\!\left(\frac z2\right)\right],
+\qquad \Re z>0.
+\end{equation}
+Since $f(0)=1/2$ and $f(t)\to1$ as $t\to\infty$, integration by parts yields
+\[
+\int_0^\infty e^{-zt}f'(t)\,dt=-\frac12+zA(z).
+\]
+Consequently,
+\begin{equation}\label{eq:H-A}
+H(z)=2A(z)-\int_0^\infty e^{-zt}f'(t)\,dt
+=\frac12+(2-z)A(z).
+\end{equation}
+Taking $z=s+2$ in \eqref{eq:H-A}, and using the recurrence $\psiF(w+1)=\psiF(w)+1/w$, gives the following identity.
+
+\begin{lemma}\label{lem:integral-D}
+For $\Re s>-2$,
+\begin{equation}\label{eq:D-H}
+\boxed{\D(s)=1+\frac{2}{s+1}-2H(s+2).}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:A-digamma}--\eqref{eq:H-A},
+\[
+H(s+2)=\frac12-\frac{s}{2}\left[\psiF\!\left(\frac{s+3}{2}\right)-\psiF\!\left(\frac{s+2}{2}\right)\right].
+\]
+The recurrence formula gives
+\[
+\psiF\!\left(\frac{s+3}{2}\right)-\psiF\!\left(\frac{s+2}{2}\right)
+=\psiF\!\left(\frac{s+1}{2}\right)-\psiF\!\left(\frac{s}{2}\right)
+-\frac{2}{s(s+1)}.
+\]
+Substitution proves \eqref{eq:D-H}.
+\end{proof}
+
+\section{A global bound for the imaginary parts of zeros}
+
+We first record the derivatives of $q$. With $r=e^{-t}$,
+\begin{equation}\label{eq:q-derivatives}
+q'(t)=\frac{e^{-t}(3+e^{-t})}{(1+e^{-t})^3},\qquad
+q''(t)=\frac{e^{-t}(e^{-2t}+4e^{-t}-3)}{(1+e^{-t})^4}.
+\end{equation}
+The equation $e^{-2t}+4e^{-t}-3=0$ has exactly one solution on $[0,\infty)$, namely
+\[
+t_0=-\log(\sqrt7-2).
+\]
+Thus $q''(t)>0$ for $0\leq t<t_0$ and $q''(t)<0$ for $t>t_0$. In particular, $q'$ increases from $q'(0)=1/2$ to its unique maximum and then decreases to zero. Direct substitution gives
+\begin{equation}\label{eq:m-def}
+m:=q'(t_0)=\frac{10+7\sqrt7}{54}.
+\end{equation}
+It follows that the total variation of $q'$ is
+\begin{equation}\label{eq:qpp-L1}
+\boxed{\int_0^\infty|q''(t)|\,dt
+=\left(m-\frac12\right)+m=2m-\frac12.}
+\end{equation}
+
+\begin{lemma}[Global imaginary-part bound]\label{lem:height}
+If $\D(s)=0$ and $-2<\Re s<-1$, then
+\begin{equation}\label{eq:height-bound}
+\boxed{\ |\,\Im s\,|<\sqrt{\frac32+4m}
+=1.9006871891298631852800788611\ldots.}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $s=-2+z$ with $z=a+iy$, where $0<a<1$ and $y=\Im s$. At a zero of $\D$, identity \eqref{eq:D-H} gives
+\begin{equation}\label{eq:H-zero}
+H(z)=\frac12+\frac{1}{z-1}.
+\end{equation}
+Define
+\[
+L(z)=\int_0^\infty e^{-zt}q''(t)\,dt.
+\]
+Since $q(0)=3/4$ and $q'(0)=1/2$, two integrations by parts in \eqref{eq:H-def} give
+\begin{equation}\label{eq:H-L}
+H(z)=\frac{3}{4z}+\frac{1}{2z^2}+\frac{L(z)}{z^2}.
+\end{equation}
+Combining \eqref{eq:H-zero} and \eqref{eq:H-L}, and simplifying, yields
+\begin{equation}\label{eq:L-zero}
+L(z)=\frac{z^2}{2}+\frac z4+\frac12+\frac1{z-1}.
+\end{equation}
+On the other hand, since $a>0$, \eqref{eq:qpp-L1} implies
+\begin{equation}\label{eq:L-bound}
+|L(z)|\leq\int_0^\infty e^{-at}|q''(t)|\,dt
+\leq2m-\frac12.
+\end{equation}
+Taking real parts in \eqref{eq:L-zero} gives
+\[
+\Rea L(z)=\frac{a^2-y^2}{2}+\frac a4+\frac12
++\frac{a-1}{(a-1)^2+y^2}.
+\]
+Because $\Rea L(z)\geq-|L(z)|$, inequality \eqref{eq:L-bound} gives
+\[
+y^2\leq a^2+\frac a2+4m
++\frac{2(a-1)}{(a-1)^2+y^2}.
+\]
+The last term is nonpositive because $0<a<1$. Moreover,
+$a^2+a/2<3/2$. Therefore $y^2<3/2+4m$, proving \eqref{eq:height-bound}.
+\end{proof}
+
+\begin{remark}
+The bound in Lemma~\ref{lem:height} is stronger than the height $3.1944$ used for the contour. In particular, every zero in the open strip lies strictly inside the rectangle used below.
+\end{remark}
+
+\section{Holomorphic regularization on the closed rectangle}
+
+Let
+\[
+\mathcal R=\{s\in\C:-2\leq\Re s\leq-1,\ |\Im s|\leq Y\},
+\qquad Y=3.1944.
+\]
+Define
+\begin{align}
+\F(s)={}&s(s+1)(s+2)\left[
+\psiF\!\left(\frac{s+5}{2}\right)
+-\psiF\!\left(\frac{s+4}{2}\right)
+-\frac{2}{s+3}\right]\notag\\
+&\quad+2(s^2+2s+2).
+\label{eq:F-full}
+\end{align}
+Repeated use of the digamma recurrence shows that
+\begin{equation}\label{eq:F-D}
+\boxed{\F(s)=(s+1)(s+2)\D(s)}
+\end{equation}
+wherever both sides are defined, and hence by continuation throughout the open strip.
+
+The expression on the right-hand side of \eqref{eq:F-full} is holomorphic on a neighborhood of $\mathcal R$: on this rectangle,
+\[
+\Re\frac{s+5}{2}\geq\frac32,\qquad
+\Re\frac{s+4}{2}\geq1,\qquad \Re(s+3)\geq1.
+\]
+Thus both digamma terms and the rational term are holomorphic there. At the vertical endpoints,
+\[
+\F(-2)=4,\qquad \F(-1)=2,
+\]
+so the regularization is nonzero at the two real endpoints as well.
+
+\section{Certified boundary nonvanishing}
+\label{sec:boundary}
+
+The boundary is divided into $2,000$ subsegments on each side. Each segment is centered at its midpoint $s_0$. For either shifted digamma argument $w=(s+c)/2$, Taylor's formula is used in the form
+\begin{equation}\label{eq:psi-taylor}
+\psiF(w_0+\delta)=\psiF(w_0)+\psiF'(w_0)\delta+R_2,
+\qquad |R_2|\leq\frac12 M|\delta|^2,
+\end{equation}
+where $M$ is a rigorous upper bound for $|\psiF''|$ along the segment.
+
+\subsection{Horizontal sides}
+On the horizontal sides, $|\Im w|=Y/2=1.5972$ and $\Re w>0$. From
+\[
+\psiF''(w)=-2\sum_{n=0}^\infty\frac1{(w+n)^3}
+\]
+and the integral comparison for the decreasing function
+$x\mapsto(x^2+|\Im w|^2)^{-3/2}$, one obtains
+\[
+|\psiF''(w)|\leq2\left(\frac1{|\Im w|^3}+\frac1{|\Im w|^2}\right)<2.
+\]
+The half-length in the $s$-variable is $1/(2\cdot2000)$, so $|\delta|\leq1/(4\cdot2000)=0.000125$. Consequently,
+\[
+|R_2|\leq(0.000125)^2=1.5625\times10^{-8}<1.6\times10^{-8}.
+\]
+The horizontal certification script uses the symmetric complex interval allowance with coordinate radii $1.6\times10^{-8}$ for each digamma remainder.
+
+\subsection{Vertical sides}
+On the vertical sides, the real parts of the shifted digamma arguments are at least $1$. For $x=\Re w\geq1$,
+\[
+|\psiF''(w)|\leq2\sum_{n=0}^\infty(x+n)^{-3}
+\leq2\left(x^{-3}+\frac1{2x^2}\right)\leq3.
+\]
+Here $|\delta|\leq Y/(2\cdot2000)=0.0007986$, and hence
+\[
+|R_2|\leq\frac32(0.0007986)^2<10^{-6}.
+\]
+The vertical certification script uses the symmetric complex interval allowance with coordinate radii $10^{-6}$ for each digamma remainder.
+
+\subsection{Segment exclusion of the origin}
+For each boundary subsegment, the scripts form an Arb enclosure $\mathcal F_j$ of all values $\F(s)$ on that subsegment and an Arb enclosure $f_j$ of the midpoint value $\F(s_j)$. They verify the strict interval inequality
+\begin{equation}\label{eq:segment-test}
+\operatorname{upper}\bigl(|\mathcal F_j-f_j|\bigr)
+<\operatorname{lower}\bigl(|f_j|\bigr).
+\end{equation}
+It follows that the actual image of the entire subsegment lies in a disk centered at $\F(s_j)$ whose radius is strictly smaller than $|\F(s_j)|$. This disk excludes the origin. The same disk contains the chord joining the endpoint images, by convexity. Linear interpolation between the actual image arc and its chord therefore gives a homotopy in $\C\setminus\{0\}$. Applying this to every subsegment proves that the continuous image $\F(\partial\mathcal R)$ and the polygon through the computed endpoint images have the same winding number about zero.
+
+The supplied Arb runs reported PASS for all four sides: $2,000$ subsegments on the top, bottom, left, and right sides, for $8,000$ certified subsegments in total.
+
+\section{Certified winding number}
+\label{sec:winding}
+
+Let $z_0,z_1,\ldots,z_{7999}$ be the Arb enclosures of the successive polygon vertices, with cyclic indexing. The winding script evaluates
+\[
+r_j=\frac{z_{j+1}}{z_j}
+\]
+and certifies $\Rea(r_j)>0$ for every edge. Thus each principal argument $\arg(r_j)$ is unambiguously in $(-\pi/2,\pi/2)$, and its Arb enclosure rigorously contains the argument increment along that polygon edge. Summing these increments gives an enclosure of the total change of argument.
+
+For the full rectangle $\mathcal R$, the reported 60-digit Arb computation used $2,000$ edges per side, $8,000$ edges in total, and obtained
+\begin{align*}
+\Delta\arg\F(\partial\mathcal R)
+&\in 12.5663706143591729538505735331180115\ldots
+\pm5.31\times10^{-54},\\
+\frac{1}{2\pi}\Delta\arg\F(\partial\mathcal R)
+&\in 2.0000000000000000000000000000000000\ldots
+\pm2.25\times10^{-55}.
+\end{align*}
+The smallest certified lower bound for $\Rea(r_j)$ was reported as
+\[
+0.9946733408479263783440342176990511\ldots
+\pm2.63\times10^{-59},
+\]
+which is strictly positive. Since the winding number is an integer and its interval enclosure lies strictly between $1.5$ and $2.5$, it is exactly $2$. By the boundary homotopy established in Section~\ref{sec:boundary},
+\begin{equation}\label{eq:winding-two}
+\boxed{\wind(\F(\partial\mathcal R),0)=2.}
+\end{equation}
+
+\section{Local certification of the two simple zeros}
+\label{sec:newton}
+
+For the local certificates it is convenient to use the equivalent representation
+\begin{equation}\label{eq:F-local}
+\F(s)=s(s+1)(s+2)\left[
+\psiF\!\left(\frac{s+3}{2}\right)
+-\psiF\!\left(\frac{s+2}{2}\right)\right]+2(s+2),
+\end{equation}
+which is again $(s+1)(s+2)\D(s)$. Its derivative is
+\begin{align}
+\F'(s)={}&(3s^2+6s+2)G(s)\notag\\
+&+s(s+1)(s+2)\frac12\left[
+\psiF'\!\left(\frac{s+3}{2}\right)
+-\psiF'\!\left(\frac{s+2}{2}\right)\right]+2,
+\label{eq:Fprime}
+\end{align}
+where
+\[
+G(s)=\psiF\!\left(\frac{s+3}{2}\right)-\psiF\!\left(\frac{s+2}{2}\right).
+\]
+
+For each candidate, let $c$ be the exact high-precision center selected by the script, and let $B=B_x+iB_y$ denote the actual closed rectangular Arb box constructed around $c$. The nominal radius supplied to the computation is $R=10^{-12}$; because Arb uses outward rounding, the represented coordinate radii are slightly larger. Let $d$ be the midpoint of the Arb enclosure of $\F'(c)$, regarded as an exact complex preconditioner; the computation certifies $d\ne0$. Define
+\[
+T(z)=z-\frac{\F(z)}d.
+\]
+The interval evaluation of $\F'(B)$ gives an upper bound $Q$ satisfying
+\[
+Q\geq\sup_{z\in B}\left|1-\frac{\F'(z)}d\right|.
+\]
+To account for the actual Arb box rather than its nominal radius, write
+\[
+\begin{aligned}
+\delta_x&=|\operatorname{mid}(B_x)-\Re c|,
+&h_x&=\operatorname{rad}(B_x),\\
+\delta_y&=|\operatorname{mid}(B_y)-\Im c|,
+&h_y&=\operatorname{rad}(B_y),
+\end{aligned}
+\]
+and set
+\[
+r_x=\delta_x+h_x,\qquad r_y=\delta_y+h_y,
+\qquad
+m_x=h_x-\delta_x,\qquad m_y=h_y-\delta_y,
+\]
+\[
+\rho=\sqrt{r_x^2+r_y^2}.
+\]
+Every $z\in B$ then satisfies $|z-c|\leq\rho$, while $m_x$ and $m_y$ are the minimum inward margins from $c$ to the vertical and horizontal sides of the actual rectangle. Since $T(c)-c=-\F(c)/d$, the script's self-map bound is
+\[
+M=\left|\frac{\F(c)}d\right|+Q\rho.
+\]
+For every $z\in B$, integration of $T'$ along the line segment from $c$ to $z$ gives
+\[
+|T(z)-c|\leq |T(c)-c|+Q|z-c|
+\leq \left|\frac{\F(c)}d\right|+Q\rho=M.
+\]
+Consequently, if
+\[
+Q<1,\qquad M<\min\{m_x,m_y\},
+\]
+then the disk centered at $c$ with radius $M$ is contained in the actual rectangle $B$, and hence $T(B)\subset B$. Moreover, $T$ is a contraction on $B$. Banach's fixed-point theorem therefore gives exactly one fixed point in $B$, equivalently exactly one zero of $\F$ there. Since $Q<1$ also precludes $\F'(z)=0$ anywhere in $B$, this zero is simple.
+
+For both conjugate boxes, the 80-digit Arb computation reported
+\[
+Q\leq8.93\times10^{-10}<1,
+\qquad
+\rho<1.414213567\times10^{-12},
+\qquad
+M<6.5820\times10^{-16}.
+\]
+The computed maximum coordinate displacements and minimum inward margins were, in both directions,
+\[
+r_x=r_y=m_x=m_y
+=1.0000000027804607782844215080331196077\ldots\times10^{-12},
+\]
+so in particular $M<\min\{m_x,m_y\}$. Both corrected self-map tests therefore pass. The actual Arb boxes are disjoint and lie strictly inside the strip.
+The upper center was reported as
+\begin{align*}
+ c_+={}&-1.3465164914758603341117355717730399946005\ldots\\
+ &+1.0551600642781702896603400721698354229153\ldots\,i,
+\end{align*}
+and the lower center is its complex conjugate. The ellipses indicate omitted digits of the exact Arb midpoint values; the corresponding certified rectangle has the actual outward-rounded coordinate radii specified above.
+
+\begin{remark}
+The Newton iterations in the script are used to select high-precision centers. The existence and uniqueness assertions do not rely on treating those Newton iterates as root enclosures: they follow from the subsequent fixed-preconditioner contraction and self-map inequalities on the entire actual Arb rectangle.
+\end{remark}
+
+\section{Completion of the proof}
+
+By Lemma~\ref{lem:height}, every zero of $\D$ in $-2<\Re s<-1$ satisfies $|\Im s|<1.9006872<3.1944$. Hence every such zero lies inside $\mathcal R$. In the open strip, the factors $(s+1)(s+2)$ are nonzero, so $\F$ and $\D$ have the same zeros there, with the same multiplicities. The argument principle and \eqref{eq:winding-two} therefore show that $\D$ has exactly two zeros in the strip, counted with multiplicity.
+
+The two disjoint local Arb rectangles in Section~\ref{sec:newton} each contain one simple zero. They lie inside the strip and account for two zeros already counted by the global argument-principle computation. There can be no further zeros in the strip. Since the defining function is real under complex conjugation, the two zeros form a conjugate pair. This proves Theorem~\ref{thm:main}. \qed
+
+\section*{Computational certificate record}
+The interval computations described above were reported from the following scripts supplied with the project:
+\begin{itemize}
+\item \texttt{certify\_full\_strip\_horizontal.py}: Taylor enclosures and nonvanishing tests on the two horizontal sides;
+\item \texttt{certify\_full\_strip\_vertical.py}: Taylor enclosures and nonvanishing tests on the two vertical sides;
+\item \texttt{certify\_full\_strip\_winding.py}: the full-strip polygon winding computation;
+\item \texttt{certify\_two\_zeros\_interval\_newton\_refined.py}: the two local contraction certificates.
+\end{itemize}
+The boundary scripts use Arb ball arithmetic at 60 decimal digits; the local certificates use 80 decimal digits. The numerical enclosures quoted in Sections~\ref{sec:winding} and \ref{sec:newton} are the reported outputs of those runs. The exact script versions and complete raw terminal outputs have been archived in the project's certification directory to facilitate independent inspection and reproducibility.
+
+\end{document}
