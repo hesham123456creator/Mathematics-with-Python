@@ -10,6 +10,7 @@
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \theoremstyle{remark}
@@ -59,6 +60,38 @@ s_\pm=-1.3465164914758603341
 \end{equation}
 More precisely, each zero is contained in one of two disjoint closed Arb rectangles centered at the high-precision centers recorded in Section~\ref{sec:newton}. Their actual coordinate half-widths, as represented by Arb after outward rounding, are approximately $1.0000000027804607783\times10^{-12}$; the nominal radius supplied to the computation is $10^{-12}$.
 \end{theorem}
+
+\begin{corollary}\label{cor:nielsen-beta}
+Define the classical Nielsen beta function by
+\[
+\beta(s)=\frac12\left[
+\psiF\!\left(\frac{s+1}{2}\right)
+-\psiF\!\left(\frac{s}{2}\right)
+\right].
+\]
+Then $\beta$ has exactly two zeros in the strip
+\[
+-2<\Re s<-1.
+\]
+They form a conjugate pair, numerically located near
+\[
+s_\pm=-1.3465164914758603341
+\pm1.0551600642781702897\,i.
+\]
+Both zeros are simple.
+\end{corollary}
+
+\begin{proof}
+By definition,
+\[
+\D(s)=2s\beta(s).
+\]
+Since $s\neq0$ throughout the strip, $\D$ and $\beta$
+have exactly the same zeros there, with the same
+multiplicities. The result follows from
+Theorem~\ref{thm:main}.
+\end{proof}
+
 
 The proof has two parts. First, an analytic estimate places every zero in a bounded rectangle. Second, an interval-certified argument-principle computation counts the zeros in that rectangle. The local fixed-point certificates independently verify the existence, uniqueness, and simplicity of the two zeros.
 
@@ -253,7 +286,7 @@ Here $|\delta|\leq Y/(2\cdot2000)=0.0007986$, and hence
 \[
 |R_2|\leq\frac32(0.0007986)^2<10^{-6}.
 \]
-The vertical certification script uses the symmetric complex interval allowance with coordinate radii $10^{-6}$ for each digamma remainder.
+The vertical certification script uses the symmetric complex interval allowance reported as approximately $1.01\times10^{-6}$ for each digamma remainder.
 
 \subsection{Segment exclusion of the origin}
 For each boundary subsegment, the scripts form an Arb enclosure $\mathcal F_j$ of all values $\F(s)$ on that subsegment and an Arb enclosure $f_j$ of the midpoint value $\F(s_j)$. They verify the strict interval inequality
@@ -395,6 +428,6 @@ The interval computations described above were reported from the following scrip
 \item \texttt{certify\_full\_strip\_winding.py}: the full-strip polygon winding computation;
 \item \texttt{certify\_two\_zeros\_interval\_newton\_refined.py}: the two local contraction certificates.
 \end{itemize}
-The boundary scripts use Arb ball arithmetic at 60 decimal digits; the local certificates use 80 decimal digits. The numerical enclosures quoted in Sections~\ref{sec:winding} and \ref{sec:newton} are the reported outputs of those runs. The exact script versions and complete raw terminal outputs have been archived in the project's certification directory to facilitate independent inspection and reproducibility.
+The boundary scripts use Arb ball arithmetic at 60 decimal digits; the local certificates use 80 decimal digits. The numerical enclosures quoted in Sections~\ref{sec:winding} and \ref{sec:newton} are the reported outputs of those runs. The consolidated output of the four audited runs is preserved in \texttt{verification\_results\_audited.txt}. This record contains the boundary nonvanishing results, the winding-number enclosure, and both local fixed-point certificates. The certification scripts and archived raw outputs are retained in the project directory for independent inspection and reproducibility.
 
 \end{document}

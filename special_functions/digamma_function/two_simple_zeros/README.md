@@ -82,14 +82,27 @@ Each segment image is enclosed in a disk excluding the origin.
 This also justifies the homotopy from the continuous boundary image
 to its polygonal approximation.
 
+The horizontal and vertical certifications each use 2,000
+subsegments per side. All 8,000 boundary segments pass.
+
 ### 2.4 Winding Number
 
 The full-strip winding certification uses 2,000 subdivisions on
 each side, giving 8,000 polygon edges.
 
-The reported total argument-change enclosure is centered at
-\(4\pi\), and the winding-number enclosure contains only the integer
-\(2\).
+The total argument-change enclosure is
+\[
+12.56637061435917295385057353311801153678867759750042328
+\]
+with a rigorous error enclosure of approximately \(5.31\times10^{-54}\).
+
+The winding-number enclosure is
+\[
+2.000000000000000000000000000000000000000000000000000000
+\]
+with a rigorous error enclosure of approximately \(2.25\times10^{-55}\).
+
+Thus the polygon winding number is rigorously certified as \(2\).
 
 By the argument principle, \(F\) has exactly two zeros, counted
 with multiplicity, inside the rectangle.
@@ -99,14 +112,56 @@ with multiplicity, inside the rectangle.
 The refined interval Newton/Banach fixed-point certification
 establishes one zero in each of two disjoint boxes.
 
-The coordinate half-width is \(10^{-12}\). The reported contraction
-and image bounds establish existence and uniqueness in each box.
-The derivative is nonzero there, so both zeros are simple.
+The coordinate half-width is \(10^{-12}\). For each box, the
+computed contraction factor satisfies
+\[
+Q<8.93\times10^{-10}<1.
+\]
+
+The fixed-point image lies strictly inside the corresponding box.
+Consequently, each box contains exactly one zero.
+
+The contraction estimate also implies that the derivative does
+not vanish in either box. Hence both zeros are simple.
 
 Together with the global count, these two local certifications
 account for all zeros in the strip.
 
-## 3. Certification Scripts
+## 3. Corollary for the Classical Nielsen Beta Function
+
+
+The classical Nielsen beta function is defined by
+\[
+\beta(s)=\frac12\left[
+\psi\left(\frac{s+1}{2}\right)
+-\psi\left(\frac{s}{2}\right)
+\right].
+\]
+
+Therefore,
+\[
+D(s)=2s\beta(s).
+\]
+
+Since \(s\neq0\) throughout the strip
+\[
+-2<\operatorname{Re}(s)<-1,
+\]
+the zeros of \(D(s)\) and \(\beta(s)\) coincide there, with the
+same multiplicities.
+
+Consequently, the classical Nielsen beta function has exactly
+two zeros in this strip. They are the conjugate pair
+\[
+s_\pm\approx
+-1.3465164914758603341
+\pm1.0551600642781702897\,i,
+\]
+and both are simple.
+
+This is a direct corollary of the main theorem.
+
+## 4. Certification Scripts
 
 | File | Purpose |
 |---|---|
@@ -114,8 +169,9 @@ account for all zeros in the strip.
 | `certify_full_strip_vertical.py` | Certifies nonvanishing on the vertical boundary sides. |
 | `certify_full_strip_winding.py` | Certifies the polygon winding number for the full rectangle. |
 | `certify_two_zeros_interval_newton_refined.py` | Certifies the two local zeros and their simplicity. |
+| `verification_results_audited.txt` | Stores the consolidated output of the four certification scripts. |
 
-## 4. Requirements
+## 5. Requirements
 
 The scripts use:
 
@@ -130,9 +186,9 @@ Install the dependency with:
 python -m pip install python-flint==0.9.0
 ```
 
-## 5. Reproducing the Certifications
+## 6. Reproducing the Certifications
 
-From this directory, run:
+From this directory, run the four scripts individually:
 
 ```bash
 python certify_full_strip_horizontal.py
@@ -141,14 +197,32 @@ python certify_full_strip_winding.py
 python certify_two_zeros_interval_newton_refined.py
 ```
 
+To reproduce all four certifications and save their combined output
+in `verification_results_audited.txt`, run:
 
-## 6. Main Manuscript
+```bash
+{
+    python certify_full_strip_horizontal.py
+    python certify_full_strip_vertical.py
+    python certify_full_strip_winding.py
+    python certify_two_zeros_interval_newton_refined.py
+} | tee verification_results_audited.txt
+```
+
+The consolidated record contains the boundary results, winding
+number enclosure, and both local fixed-point certificates.
+
+## 7. Main Manuscript
 
 The accompanying manuscript is:
 
 `two_simple_zeros_digamma_strip.pdf`
 
-## 7. Research Status
+The LaTeX source is:
+
+`two_simple_zeros_digamma_strip.tex`
+
+## 8. Research Status
 
 The proof combines:
 
@@ -156,6 +230,12 @@ The proof combines:
 2. Holomorphic regularization on the closed rectangle.
 3. Rigorous nonvanishing certification on the boundary.
 4. A winding-number computation giving a global zero count of two.
-5. Two disjoint local fixed-point certificates proving that both zeros exist and are simple.
+5. Two disjoint local fixed-point certificates proving existence,
+   uniqueness, and simplicity of both zeros.
 
-The four scripts provide the interval-certification components of the proof.
+The four scripts provide the interval-certification components of
+the proof. Their consolidated audited output is preserved in
+`verification_results_audited.txt`.
+
+The result also yields the corresponding two-zero theorem for the
+classical Nielsen beta function in the same vertical strip.
