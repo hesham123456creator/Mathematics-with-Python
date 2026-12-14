@@ -35,7 +35,9 @@ def refine_to_ball(start_im):
     return z
 
 def certify_root(label, start_im):
-    # First obtain a tiny Arb enclosure of the root by Newton iteration.
+    # First obtain a high-precision numerical candidate using
+    # Arb arithmetic. This candidate is used only to select
+    # the center of the subsequent rigorous certificate.
     z_ball = refine_to_ball(start_im)
 
     # Choose an exact dyadic/rational point from the midpoint of that
