@@ -147,13 +147,47 @@ The following project scripts provide supplementary numerical checks:
 - `verification/verify_complete_monotonicity.py`
 - `verification/test_integral_representation.py`
 
-The complete-monotonicity script tested \(a=1,\ 0.5,\ -1\),
-six positive values of \(x\), and derivative orders \(0\) through \(6\).
-All reported signed derivatives were positive.
+The expanded complete-monotonicity script evaluated the signed
+derivatives
+
+\[
+(-1)^n f^{(n)}(x)
+\]
+
+at the six positive points
+
+\[
+x\in\{0.1,\ 0.5,\ 1,\ 2,\ 5,\ 10\},
+\]
+
+for derivative orders \(n=0,\ldots,6\).
+
+**First assertion:** The tested parameter values were
+\(a=1,\ 0.5,\ -1\). All
+
+\[
+3\times6\times7=126
+\]
+
+signed-derivative evaluations passed.
+
+**Second assertion:** The tested parameter values were
+\(r=2,3,4\) and \(a=-0.5,-1,-2\). All
+
+\[
+3\times3\times6\times7=378
+\]
+
+signed-derivative evaluations passed.
+
+Thus, all 504 numerical checks passed for the tested parameter
+values, points, and derivative orders.
 
 These finite numerical tests are supporting evidence only.
-They are not the proof; the proof is the positive-kernel
-integral representation above.
+They do not establish complete monotonicity for all admissible
+parameters and all \(x>0\). The proof is the positive-kernel
+integral representation and the differentiation justification
+given in Sections 2–4.
 
 ## 6. Research status
 
