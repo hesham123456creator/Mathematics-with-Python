@@ -1,0 +1,18 @@
+ALTERNATING-SERIES BOUNDS: NUMERICAL VERIFICATION
+Mahmoud and Agarwal (2016), equations (27), (29), (30), and (31)
+=================================================================
+General inequality (27)/(29): 61 checks PASSED
+Harmonic remainder (30):      201 checks PASSED
+Odd-denominator remainder (31): 201 checks PASSED
+-----------------------------------------------------------------
+TOTAL: 463 checks PASSED
+All tested strict inequalities hold.
+
+Method:
+- 80-decimal-digit mpmath evaluation.
+- Existing nielsen_beta.py implementation.
+- General inequality tested at 61 positive values of a.
+- Equations (30) and (31) tested for n = 0, ..., 200.
+
+These are numerical checks, not analytical proofs.
+=================================================================
