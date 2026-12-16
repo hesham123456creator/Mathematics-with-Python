@@ -1,0 +1,18 @@
+VERIFICATION OF THE MAIN NIELSEN BETA INEQUALITY
+===========================================================================
+Theorem 1, Mahmoud and Agarwal (2016)
+Testing interval: [1e-4, 1e4]
+Number of points: 1000
+Precision: 60 decimal digits
+===========================================================================
+
+RESULT: PASS
+All 1000 test points satisfy both inequalities.
+
+Minimum lower margin:
+6.250000109374990429688267089757434339824e-18
+At x = 10000.0
+
+Minimum upper margin:
+1.249999975000001062499922500008637498635e-17
+At x = 10000.0
