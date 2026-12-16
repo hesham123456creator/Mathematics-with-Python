@@ -202,3 +202,34 @@ Lemma 2.1 provides the asymptotic expansion of Nielsen's beta function through i
 The first five correction coefficients have been independently verified exactly, and numerical tests support the accuracy of successive truncations for the tested large positive arguments.
 
 The analytical justification remains the Laplace-integral argument and Watson's lemma given in Mahmoud and Agarwal (2016).
+
+## 9. Graphical illustrations
+
+Two figures were generated using the digamma definition of
+Nielsen's beta function and the Bernoulli coefficients.
+
+### Figure 1: Asymptotic approximations
+
+File: `plots/lemma_2_1_asymptotic_approximation.png`
+
+This figure compares the exact function with the truncated
+asymptotic approximations S_1, S_2, S_3, and S_5.
+
+The curves illustrate the close agreement between the exact
+function and its asymptotic approximations for increasing x.
+
+### Figure 2: Absolute errors
+
+File: `plots/lemma_2_1_asymptotic_errors.png`
+
+This figure displays
+
+E_N(x) = |beta(x) - S_N(x)|,  N = 1, 2, 3, 4, 5,
+
+on a logarithmic vertical scale.
+
+The plotted errors decrease as x increases, and higher-order
+truncations give smaller errors over the displayed interval.
+
+These figures provide graphical illustrations of the numerical
+behavior. They do not replace the analytical proof of Lemma 2.1.
