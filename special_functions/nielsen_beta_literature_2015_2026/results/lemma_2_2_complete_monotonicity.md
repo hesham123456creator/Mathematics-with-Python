@@ -200,3 +200,77 @@ in the Nielsen-beta normalization \(G=2\beta\).
 Bibliographic details beyond the author names, year, and title
 must be checked against the original publication before the
 final literature database entry is completed.
+
+## 7. Graphical illustrations
+
+Two figures have been generated to illustrate the behavior of the functions
+and their signed derivatives.
+
+### 7.1 Function profiles
+
+File: `plots/lemma_2_2_function_profiles.png`
+
+The left panel plots
+
+\[
+f_a(x)=\beta(x)-\frac{a}{2x}
+\]
+
+for \(a=1,\ 0.5,\ -1\), over \(0.1\leq x\leq10\).
+
+The right panel plots
+
+\[
+f_{a,r}(x)=\beta(x)-\frac{a}{2x^r}
+\]
+
+for \(a=-1\) and \(r=2,\ 3,\ 4\), over the same interval.
+
+These profiles illustrate positivity and the variation of the functions
+for representative admissible parameter values. The different magnitudes
+of the curves, particularly near the left endpoint in the second panel,
+should be taken into account when comparing their visual scales.
+
+### 7.2 Signed derivatives
+
+File: `plots/lemma_2_2_signed_derivatives.png`
+
+The left panel plots
+
+\[
+(-1)^n f_1^{(n)}(x),
+\qquad
+f_1(x)=\beta(x)-\frac{1}{2x},
+\]
+
+and the right panel plots
+
+\[
+(-1)^n f_{-1,2}^{(n)}(x),
+\qquad
+f_{-1,2}(x)=\beta(x)+\frac{1}{2x^2},
+\]
+
+for derivative orders \(n=0,\ldots,4\) and \(0.2\leq x\leq5\).
+
+The plotted signed derivatives are positive throughout the displayed
+range, illustrating the alternating derivative-sign property in two
+representative cases.
+
+### 7.3 Interpretation and limitations
+
+The figures provide visual support for the analytical conclusions.
+They illustrate selected parameter values, a finite interval, and
+derivative orders only up to four. They do not establish the assertions
+for every admissible parameter, every \(x>0\), or every integer
+\(n\geq0\).
+
+The rigorous conclusions remain those established by the positive
+Laplace-kernel representations and the differentiation-under-the-
+integral justification in Sections 2–4.
+
+The figures were generated using:
+
+- `verification/plot_lemma_2_2.py`
+- `plots/lemma_2_2_function_profiles.png`
+- `plots/lemma_2_2_signed_derivatives.png`
