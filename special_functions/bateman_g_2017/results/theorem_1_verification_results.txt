@@ -1,0 +1,17 @@
+=======================================================
+THEOREM 1 — NUMERICAL VERIFICATION
+Mahmoud, Talat and Moustafa (2017)
+=======================================================
+Precision: 60 decimal digits
+Number of test points: 114
+Test interval: [0.00000001, 100000000.0]
+
+Endpoint inequalities: PASS
+Parameter bounds: PASS
+
+Minimum mu: 1.00000000333333
+Maximum mu: 1.18026963269718
+Maximum residual: 4.17619485952e-53
+
+NUMERICAL VERIFICATION: PASS
+=======================================================
