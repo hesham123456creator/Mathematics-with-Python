@@ -1,0 +1,9 @@
+Normalization: G(x) = 2 beta(x), with beta the Nielsen beta function.
+Equivalent form: G(x) = psi((x+1)/2) - psi(x/2).
+Precision: 70 decimal digits
+m values: 1, 2, 3, 4
+x values: 0.1, 0.5, 1, 2, 5, 10, 20
+Maximum digamma/integral difference: 5.78815948786e-62
+All sampled theta values in (0,1): True
+Independent integral cross-check threshold 1e-55: True
+Reminder: finite numerical sampling does not prove the universal inequalities.
