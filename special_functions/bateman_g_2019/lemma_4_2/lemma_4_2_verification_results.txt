@@ -1,0 +1,30 @@
+LEMMA 4.2 — NUMERICAL VERIFICATION
+Source: Hegazy et al. (2019), Lemma 4.2, printed pp. 128–130.
+Equation (23) upper constant: (e^4 - 16)/12 (not e^-1).
+Numerical value of upper constant: 3.216512502762020
+
+Derivative checks: 6000 equally spaced points on [-0.99, 50]
+max R'(x) = -3.106889039373e-07 (must be < 0): PASS
+min R''(x) = 2.426663314736e-08 (must be > 0): PASS
+
+Equivalent inequality (23) checks: 6000 points on [1e-6, 50]
+min (R(x)-3) = 5.302785723416e-06 (must be > 0): PASS
+min ((e^4-16)/12-R(x)) = 4.062212566325e-07 (must be > 0): PASS
+
+High-precision spot checks:
+x= -0.9: R(x)=5.541067457238288714201
+x=    0: R(x)=3.216512502762019923176
+x=  0.5: R(x)=3.095427915384570185981
+x=    1: R(x)=3.049912971071813304651
+x=    2: R(x)=3.01844785514024489865
+x=    5: R(x)=3.002844841236793440058
+x=   10: R(x)=3.000499909543508966153
+x=   25: R(x)=3.000039528819954599046
+x=   50: R(x)=3.000005302786450610848
+
+(e^4-16)/12 = 3.216512502762019923175855 = R(0) (upper endpoint sharpness)
+R(x) tends numerically toward 3 as x increases (lower endpoint sharpness).
+
+LIMITATION: finite-grid checks are numerical evidence, not a proof of the global
+derivative signs or inequality for every x in the stated domains. The endpoint
+limits support sharpness but do not replace their analytical derivation.
