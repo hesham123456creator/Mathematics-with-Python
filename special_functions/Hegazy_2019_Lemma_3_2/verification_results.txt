@@ -1,0 +1,29 @@
+EXACT SYMBOLIC REDUCTION
+k=0: PASS
+k=1: PASS
+k=2: PASS
+k=3: PASS
+k=4: PASS
+k=5: PASS
+k=6: PASS
+
+RATIONAL INTERVAL CERTIFICATION
+a: [0.208888888889, 0.210000000000]
+c: [0.483229629630, 0.486150000000]
+r1: [0.327031171443, 0.329020791415]
+r2: [0.779519859226, 0.781737089202]
+C1(7): [-0.068073720326, -0.038870966564]
+
+PASS: exact reductions N_0,...,N_6 verified.
+PASS: N_4,N_5,N_6 are negative.
+PASS: C1(7)<0, hence N_k<0 for all k>=7.
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

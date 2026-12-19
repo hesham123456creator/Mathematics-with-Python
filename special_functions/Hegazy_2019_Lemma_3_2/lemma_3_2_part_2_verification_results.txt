@@ -1,0 +1,23 @@
+LEMMA 3.2(2): NUMERICAL COEFFICIENT CHECK
+k= 3: C2(k)=-2.721655269759e-01, upper bound=0.000000000000e+00 PASS
+k= 4: C2(k)=-9.859693729953e-01, upper bound=-1.666666666667e-01 PASS
+k= 5: C2(k)=-2.345535683290e+00, upper bound=-5.000000000000e-01 PASS
+k= 6: C2(k)=-4.624222826773e+00, upper bound=-1.000000000000e+00 PASS
+k= 7: C2(k)=-8.201231321735e+00, upper bound=-1.666666666667e+00 PASS
+k= 8: C2(k)=-1.360821979819e+01, upper bound=-2.500000000000e+00 PASS
+k= 9: C2(k)=-2.159293629008e+01, upper bound=-3.500000000000e+00 PASS
+k=10: C2(k)=-3.320800404595e+01, upper bound=-4.666666666667e+00 PASS
+k=11: C2(k)=-4.993561806892e+01, upper bound=-6.000000000000e+00 PASS
+k=12: C2(k)=-7.386301166460e+01, upper bound=-7.500000000000e+00 PASS
+PASS: sampled coefficients are negative.
+The analytical binomial argument in lemma_3_2_part_2.md proves the result for every integer k >= 3.
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
