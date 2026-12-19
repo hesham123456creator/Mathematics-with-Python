@@ -1,0 +1,50 @@
+HEGAZY ET AL. (2019) — LEMMA 3.3
+NUMERICAL VERIFICATION RECORD
+===============================================
+
+Method:
+  Bateman's G-function evaluated using the digamma representation:
+  G(x) = psi((x+1)/2) - psi(x/2)
+
+  Arithmetic precision: 50 decimal digits
+  Sampling: 500 logarithmically spaced points per inequality
+  Total sampled points: 1500
+
+Constants from equation (17):
+  a = 0.20964036907473415708
+  b = 1.2096403690747341571
+  c = 0.48520436466815444446
+
+PART 1 — LOWER BOUND
+  Domain sampled: [0.02, 100]
+  Minimum sampled gap:
+    5.241214666281208e-09
+  Result: PASS
+
+PART 1 — UPPER BOUND
+  Domain sampled:
+    (sqrt(2/3) + 1e-4, 100]
+  Minimum sampled gap:
+    5.431953729860789e-09
+  Result: PASS
+
+PART 2 — UPPER BOUND
+  Domain sampled: [0.02, 100]
+  Minimum sampled gap:
+    3.702234166266614e-11
+  Result: PASS
+
+OVERALL NUMERICAL RESULT: PASS
+
+The numerical tests provide finite-grid evidence only.
+They do not independently establish the inequalities for every
+point in the stated domains.
+
+ANALYTICAL JUSTIFICATION:
+All three inequalities follow directly from the positivity
+statements for L_1, L_2 and L_3 established in Lemma 3.2.
+
+GRAPH:
+  lemma_3_3_verification.png
+
+===============================================
