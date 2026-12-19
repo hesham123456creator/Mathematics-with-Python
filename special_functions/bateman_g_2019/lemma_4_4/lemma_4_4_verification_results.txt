@@ -1,0 +1,62 @@
+HEGAZY ET AL. (2019), LEMMA 4.4
+NUMERICAL VERIFICATION REPORT
+=================================================================
+
+Theorem:
+  lower bound < G'(x+2) < upper bound, for x > 0.
+
+alpha = 1.7968891195816069453495325822331509522727713583505
+beta  = 2
+
+Endpoint values:
+  G(2)       = 0.61370563888010938116553575708364686384899973127949
+  G'(2)      = -0.3550659331517735635275848333539748107810500987932
+  R(0)       = 3.2165125027620199231758551002384065335658947532178
+  R'(0)      = -0.40622176083678610930093483553369809545445728329894
+
+Lower endpoint sharpness:
+  limiting lower bound = -0.3550659331517735635275848333539748107810500987932
+  G'(2)                = -0.3550659331517735635275848333539748107810500987932
+  absolute difference  = 1.054219794e-81
+  PASS: True
+
+Analytic derivative identity:
+  maximum identity error = 4.216879177e-81
+  PASS
+
+Numerical test grid:
+  Number of points = 800
+  Interval         = [1e-06, 100]
+  Minimum lower margin = 1.109871980431e-07
+  Minimum upper margin = 9.782760403620e-13
+  Lower inequality PASS: True
+  Upper inequality PASS: True
+
+High-precision verification:
+  Precision = 80 decimal digits
+  PASS: True
+
+Upper-bound asymptotic check:
+  U_beta(x) - G'(x+2)
+    = (beta-2)/x^2 + (8-4*beta)/x^3 + O(x^-4).
+  Therefore beta=2 is the smallest possible upper constant.
+  x=1.0e-6: lower gap=1.1098719821e-7, upper gap=0.0446411202335
+  x=0.001: lower gap=0.000110727879034, upper gap=0.04449529098
+  x=0.1: lower gap=0.00884201505406, upper gap=0.0324088606511
+  x=1.0: lower gap=0.0185317417035, upper gap=0.00311437882119
+  x=5.0: lower gap=0.00410337946744, upper gap=1.34955709871e-5
+  x=10.0: lower gap=0.00140677089466, upper gap=4.58968596699e-7
+  x=100.0: lower gap=1.95217573024e-5, upper gap=9.78278299926e-13
+  x=1000.0: lower gap=2.02300800578e-7, upper gap=1.05746385335e-18
+  x=100.0: x^3 * upper gap = 9.78278299926159e-7
+  x=1000.0: x^3 * upper gap = 1.05746385334936e-9
+  x=10000.0: x^3 * upper gap = 1.06574263962457e-12
+
+IMPORTANT:
+This script provides numerical verification and checks
+the endpoint and derivative identities. It does not replace
+the analytical convexity proof in the original paper.
+
+Generated plots:
+  lemma_4_4_bounds.png
+  lemma_4_4_margins.png
