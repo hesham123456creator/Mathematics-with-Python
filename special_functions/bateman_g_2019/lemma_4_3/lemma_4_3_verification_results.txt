@@ -1,0 +1,45 @@
+HEGAZY ET AL. (2019), LEMMA 4.3 — NUMERICAL VERIFICATION
+Source: Journal of Computational Analysis and Applications,
+Vol. 27, No. 1 (2019), Lemma 4.3, printed p. 131.
+
+Auxiliary function:
+f(x) = R(x+2) - R(x), x >= 0.
+
+Analytical argument in the paper:
+R is convex by Lemma 4.2, hence f is increasing.
+Also lim R(x) = 3, so lim f(x) = 0.
+Therefore a - 12 <= f(x) < 0, where
+a = (7 exp(10/3) - exp(4))/12.
+
+High-precision endpoint checks (70 decimal digits):
+G(2) = 0.613705638880109381165535757084
+G(4) = 0.28037230554677604783220242375
+R(0) = 3.21651250276201992317585510024
+R(2) = 3.01844785514024489865008243783
+f(0) = -0.19806464762177502452577266241
+a    = 11.8019353523782249754742273376
+a-12 = -0.19806464762177502452577266241
+Endpoint identity f(0) = a - 12: PASS
+
+Algebraic identity spot-check error = 2.8978173e-70
+Identity check: PASS
+
+Finite-grid checks: 6000 equally spaced points on [0, 50]
+min(f(x) - (a-12)) = -1.776356839400e-15: PASS
+min(-f(x)) = 5.758242878073e-07: PASS
+min consecutive increment = 3.638405132733e-10: PASS
+f(0) numerical = -1.980646476217736e-01
+f(50) numerical = -5.758242878073361e-07
+
+
+Direct logarithmic inequality checks:
+min D(x) = 3.458559777638e+00: PASS
+min (4x+a) = 1.180193535238e+01: PASS
+min (4x+12) = 1.200000000000e+01: PASS
+min lower logarithmic margin = 0.000000000000e+00: PASS
+min upper logarithmic margin = 1.358084061875e-09: PASS
+LIMITATION:
+Finite-grid checks are numerical evidence only.
+The global monotonicity follows analytically from the convexity
+of R in Lemma 4.2, and the limit follows from R(x) -> 3.
+The graph is illustrative and is not a proof.
