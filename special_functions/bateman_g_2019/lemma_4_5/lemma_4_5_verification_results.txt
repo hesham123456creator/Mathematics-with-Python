@@ -1,0 +1,68 @@
+HEGAZY ET AL. (2019), LEMMA 4.5
+NUMERICAL VERIFICATION REPORT
+=================================================================
+
+Precision: 80 decimal digits
+
+Constants:
+  A = 4/3
+  B = 1.2435829167662800028821257492269553191915149135393
+
+Threshold:
+  x_delta = 0.57583292976361851448928512203508149943188302668679
+  W(x_delta) = -8.152543116e-75
+
+Polynomial checks:
+  W(0) = -36797781.441378592918
+  W(0.1) = -36240991.846655860659
+  W'(0.1) = 13718792.505162373088
+  W'' positive coefficients: True
+
+Functional equation:
+  Maximum error = 2.698802673e-79
+
+Lower shift identity:
+  Maximum error = 1.317774743e-82
+
+Upper shift identity:
+  Maximum error = 5.551126104e-81
+
+Lower inequality:
+  PASS at all selected positive test points.
+
+  x=1.0e-6: margin=0.0243780741049987
+  x=0.0001: margin=0.0243714813401646
+  x=0.001: margin=0.0243116432319958
+  x=0.01: margin=0.023722672334118
+  x=0.1: margin=0.0186697868377056
+  x=0.5: margin=0.00719566293218895
+  x=1.0: margin=0.00266678476305702
+  x=2.0: margin=0.000564411579064705
+  x=5.0: margin=2.88320190716041e-5
+  x=10.0: margin=1.73178525787583e-6
+  x=100.0: margin=3.29958537005413e-11
+  x=1000.0: margin=3.52899862692948e-16
+
+Upper inequality:
+  PASS at all selected points x > x_delta.
+
+  x=0.5758339298: margin=0.00359725221223426
+  x=0.6: margin=0.00357950336668966
+  x=0.7: margin=0.00346884571283086
+  x=1.0: margin=0.00296645493009962
+  x=2.0: margin=0.00151187510580074
+  x=5.0: margin=0.000297332402465973
+  x=10.0: margin=5.7245298767521e-5
+  x=100.0: margin=8.57962116739132e-8
+  x=1000.0: margin=8.93473885492389e-11
+
+IMPORTANT:
+The numerical checks support the inequalities.
+The analytical proof uses the shift identities and
+the convexity/monotonicity arguments in the source.
+The test grid is not an interval-arithmetic proof
+over the full continuous domains.
+
+Generated plots:
+  lemma_4_5_bounds.png
+  lemma_4_5_margins.png
