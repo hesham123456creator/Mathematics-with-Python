@@ -1,0 +1,19 @@
+SYMBOLIC COEFFICIENT CHECK
+C2 = 0; expected 0: PASS
+C3 = 0; expected 0: PASS
+C4 = 0; expected 0: PASS
+C5 = 0; expected 0: PASS
+C6 = 32/9; expected 32/9: PASS
+
+NUMERICAL LEADING-ERROR CHECK
+n=  100  n^5*chi_n=0.329958537005412831  n^6*(chi_n-chi_(n+2))=3.06684434859167584
+n=  300  n^5*chi_n=0.346787787386472335  n^6*(chi_n-chi_(n+2))=3.38296385014980133
+n= 1000  n^5*chi_n=0.352899862692948456  n^6*(chi_n-chi_(n+2))=3.50269654135996583
+n= 3000  n^5*chi_n=0.354667888308902197  n^6*(chi_n-chi_(n+2))=3.53783072463587558
+n=10000  n^5*chi_n=0.355288998910250259  n^6*(chi_n-chi_(n+2))=3.55022699519014571
+
+Expected limits:
+n^5 * chi_n -> 16/45 = 0.355555555555555556
+n^6 * (chi_n-chi_(n+2)) -> 32/9 = 3.55555555555555556
+
+PASS: symbolic coefficient substitution completed.
