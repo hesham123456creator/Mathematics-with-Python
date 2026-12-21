@@ -314,3 +314,10 @@ H\text{ is strictly completely monotonic on }(0,\infty).
 \]
 
 The symbolic and numerical checks are recorded in the accompanying Python script.
+
+
+## 9. Reference
+
+Mahmoud, M.; Almuashi, H. (2022). An Approximation Formula for Nielsen’s Beta Function Involving the Trigamma Function. *Mathematics*, 10, 4729. https://doi.org/10.3390/math10244729.
+
+**Source location:** Theorem 1, equation (12), page 3; proof, page 4. The original eight-page PDF is preserved at `references/Mahmoud_Almuashi_2022.pdf`.

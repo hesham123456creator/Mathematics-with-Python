@@ -149,7 +149,9 @@ theorem_1/
 ├── THEOREM_1_VERIFICATION.md
 ├── verify_theorem_1_kernel.py
 ├── theorem_1_h_positive.png
-└── theorem_1_kernel_positive.png
+├── theorem_1_kernel_positive.png
+└── references/
+    └── Mahmoud_Almuashi_2022.pdf
 ```
 
 ## Conclusion
@@ -171,3 +173,10 @@ Thus, \(H\) is strictly completely monotonic on \((0,\infty)\).
 The source transcription and all algebraic identities should be
 cross-checked against the original paper before the verification is
 considered publication-ready.
+
+
+## Reference
+
+Mahmoud, M.; Almuashi, H. (2022). An Approximation Formula for Nielsen’s Beta Function Involving the Trigamma Function. *Mathematics*, 10, 4729. https://doi.org/10.3390/math10244729.
+
+Theorem 1 is stated in equation (12) on page 3; its proof continues on page 4 of the original article. The source PDF is included in `references/`.
