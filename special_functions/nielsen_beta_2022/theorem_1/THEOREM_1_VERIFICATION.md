@@ -321,3 +321,30 @@ The symbolic and numerical checks are recorded in the accompanying Python script
 Mahmoud, M.; Almuashi, H. (2022). An Approximation Formula for Nielsen’s Beta Function Involving the Trigamma Function. *Mathematics*, 10, 4729. https://doi.org/10.3390/math10244729.
 
 **Source location:** Theorem 1, equation (12), page 3; proof, page 4. The original eight-page PDF is preserved at `references/Mahmoud_Almuashi_2022.pdf`.
+
+
+## Corollary 1 — Direct consequence of Theorem 1
+
+The original paper states Corollary 1 immediately after Theorem 1
+(page 4, equation (13)). It is a direct consequence and requires
+no independent proof.
+
+Since Theorem 1 establishes that \(H\) is completely monotonic,
+we have \(H(s)\geq 0\) for \(s>0\). Moreover, our positivity proof
+establishes \(K(t)>0\) for every \(t>0\). Consequently, its Laplace
+representation gives \(H(s)>0\) for every \(s>0\).
+
+Substituting the definition of \(H(s)\) and rearranging yields
+the stronger strict inequality
+
+\[
+\boxed{
+\beta(s)>
+\frac{6s^2+12s+5}{3s^2(2s+3)}
+-\frac{49}{240s^5}
+-\frac12\psi'(s),\qquad s>0.
+}
+\]
+
+Thus, Corollary 1 follows directly from Theorem 1, with strict
+inequality supplied by the positivity of the Laplace kernel.
